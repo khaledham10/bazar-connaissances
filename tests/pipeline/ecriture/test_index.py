@@ -47,3 +47,15 @@ def test_une_version_existante_n_est_jamais_ecrasee(client):
         index.creer_version("politique_1", [])
 
     assert client.count("politique_1").count == 2
+
+
+def test_activer_version_deplace_l_alias_vers_la_nouvelle_version(client):
+    index = IndexQdrant(client)
+    index.creer_version("politique_1", POINTS[:1])
+    index.creer_version("politique_2", POINTS)
+
+    index.activer_version("politique_1")
+    assert client.count("politique_courant").count == 1
+
+    index.activer_version("politique_2")
+    assert client.count("politique_courant").count == 2

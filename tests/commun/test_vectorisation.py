@@ -48,3 +48,13 @@ def test_vectoriser_documents_garde_l_ordre_des_textes():
     vectoriseur = VectoriseurGemini(SimpleNamespace(models=ModelesDontLePremierEstLent()))
 
     assert vectoriseur.vectoriser_documents(["premier", "second"]) == [(1.0,), (2.0,)]
+
+
+def test_vectoriser_question_utilise_le_reglage_des_questions():
+    modeles = ModelesSimules()
+
+    vecteur = VectoriseurGemini(SimpleNamespace(models=modeles)).vectoriser_question("Quand ?")
+
+    assert vecteur == (0.1, -0.2)
+    assert modeles.appel["contents"] == "Quand ?"
+    assert modeles.appel["config"].task_type == "RETRIEVAL_QUERY"

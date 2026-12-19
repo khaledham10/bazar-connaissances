@@ -1,66 +1,125 @@
 import re
 
+import pytest
 from fastapi.testclient import TestClient
+from qdrant_client import QdrantClient
 
-from bazar_connaissances.pipeline.ingestion import Ingestion
-from bazar_connaissances.pipeline.lecture.modeles import Rejet
+from bazar_connaissances.commun.reglages import DIMENSIONS
+from bazar_connaissances.pipeline import service
+from bazar_connaissances.pipeline.lecture.modeles import (
+    DocumentLu,
+    FichierSource,
+    LectureImpossible,
+    Texte,
+)
 from bazar_connaissances.pipeline.lecture.source import SourceBucket
-from bazar_connaissances.pipeline.modeles import CorpusPret
-from bazar_connaissances.pipeline.service import app, creer_ingestion
 
 
-class IngestionSimulee:
-    def construire_index(self, nom, perimes):
-        self.nom = nom
-        self.perimes = perimes
-        return CorpusPret(
-            morceaux=(),
-            rejets=(Rejet("public/faq/casse.html", "document vide"),),
-            ignores=("public/faq/faq-v1.html",),
-        )
+class SourceEnMemoire:
+    def lire_fichiers(self):
+        for nom in ("livraison", "casse", "faq-v1"):
+            yield FichierSource(f"public/faq/{nom}.html", b"")
 
 
-def test_post_ingestions_construit_une_version_datee_et_rend_ce_qui_est_ecarte(monkeypatch):
-    ingestion = IngestionSimulee()
-    monkeypatch.setitem(app.dependency_overrides, creer_ingestion, lambda: ingestion)
+class LecteurSimule:
+    def lire(self, fichier):
+        if "casse" in fichier.chemin:
+            raise LectureImpossible("document vide")
+        return DocumentLu(fichier.chemin, "Livraison", (Texte("En vigueur le 01/01/2026"),))
 
-    reponse = TestClient(app).post("/ingestions")
 
+class VectoriseurSimule:
+    def vectoriser_documents(self, textes):
+        return [self.vectoriser_question(texte) for texte in textes]
+
+    def vectoriser_question(self, question):
+        return (1.0,) + (0.0,) * (DIMENSIONS - 1)
+
+
+class ReclasseurSimule:
+    def reclasser(self, question, passages):
+        return list(passages)
+
+
+class RapportsSimules:
+    def enregistrer(self, version, evaluation):
+        self.version = version
+        return f"gs://evaluation/rapports/{version}.json"
+
+
+@pytest.fixture
+def outils(monkeypatch):
+    outils = service.Outils(
+        source=SourceEnMemoire(),
+        lecteur=LecteurSimule(),
+        vectoriseur=VectoriseurSimule(),
+        reclasseur=ReclasseurSimule(),
+        qdrant=QdrantClient(":memory:"),
+        rapports=RapportsSimules(),
+    )
+    monkeypatch.setitem(service.app.dependency_overrides, service.creer_outils, lambda: outils)
+    return outils
+
+
+@pytest.mark.parametrize(
+    ("attendu", "mise_en_service"), [("livraison@faq-livraison", True), ("absent", False)]
+)
+def test_une_version_n_est_mise_en_service_que_si_son_evaluation_reussit(
+    outils, monkeypatch, tmp_path, attendu, mise_en_service
+):
+    questions = tmp_path / "questions.toml"
+    questions.write_text(
+        f'[[questions]]\nquestion = "?"\ndate_commande = 2026-03-01\n'
+        f'piege = "aucun"\nattendus = ["{attendu}"]\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(service, "QUESTIONS", questions)
+
+    reponse = TestClient(service.app).post("/ingestions")
+
+    corps = reponse.json()
+    version = corps["version"]
+    alias = {a.alias_name: a.collection_name for a in outils.qdrant.get_aliases().aliases}
     assert reponse.status_code == 200
-    assert re.fullmatch(r"politique_\d{8}_\d{6}", ingestion.nom)
-    assert "public/faq/faq-v1.html" in ingestion.perimes
-    assert reponse.json() == {
-        "version": ingestion.nom,
-        "morceaux": 0,
-        "ignores": ["public/faq/faq-v1.html"],
-        "rejets": [{"chemin": "public/faq/casse.html", "raison": "document vide"}],
-    }
+    assert re.fullmatch(r"politique_\d{8}_\d{6}", version)
+    assert outils.rapports.version == version
+    assert alias == ({"politique_courant": version} if mise_en_service else {})
+    assert corps["mise_en_service"] is mise_en_service
+    assert corps["rapport"] == f"gs://evaluation/rapports/{version}.json"
+    assert corps["morceaux"] == 1
+    assert corps["ignores"] == ["public/faq/faq-v1.html"]
+    assert corps["rejets"] == [{"chemin": "public/faq/casse.html", "raison": "document vide"}]
 
 
-def test_creer_ingestion_se_branche_sur_le_bucket_et_le_qdrant_configures(monkeypatch):
-    appels = {}
-    module = "bazar_connaissances.pipeline.service"
+def test_creer_outils_se_branche_sur_les_buckets_et_le_qdrant_configures(monkeypatch):
+    buckets = []
+    options_qdrant = {}
 
     class StockageSimule:
         def __init__(self, project):
-            appels["projet"] = project
+            assert project == "projet-test"
 
         def bucket(self, nom):
-            appels["bucket"] = nom
+            buckets.append(nom)
             return object()
 
-    monkeypatch.setattr(f"{module}.storage.Client", StockageSimule)
-    monkeypatch.setattr(f"{module}.genai.Client", lambda **options: object())
-    monkeypatch.setattr(f"{module}.QdrantClient", lambda **options: appels.update(options))
-    monkeypatch.setenv("PROJET_GCP", "projet-test")
-    monkeypatch.setenv("BUCKET_CORPUS", "corpus-test")
-    monkeypatch.setenv("QDRANT_URL", "https://qdrant.test")
-    monkeypatch.setenv("QDRANT_API_KEY", "fausse-cle")
+    monkeypatch.setattr(service.storage, "Client", StockageSimule)
+    monkeypatch.setattr(service.genai, "Client", lambda **options: object())
+    monkeypatch.setattr(service, "QdrantClient", lambda **options: options_qdrant.update(options))
+    for nom, valeur in {
+        "PROJET_GCP": "projet-test",
+        "BUCKET_CORPUS": "corpus-test",
+        "BUCKET_EVALUATION": "evaluation-test",
+        "QDRANT_URL": "https://qdrant.test",
+        "QDRANT_API_KEY": "fausse-cle",
+    }.items():
+        monkeypatch.setenv(nom, valeur)
 
-    ingestion = creer_ingestion()
+    outils = service.creer_outils()
 
-    assert isinstance(ingestion, Ingestion)
-    assert isinstance(ingestion._source, SourceBucket)
-    assert appels["projet"] == "projet-test"
-    assert appels["bucket"] == "corpus-test"
-    assert (appels["url"], appels["api_key"]) == ("https://qdrant.test", "fausse-cle")
+    assert isinstance(outils.source, SourceBucket)
+    assert buckets == ["corpus-test", "evaluation-test"]
+    assert (options_qdrant["url"], options_qdrant["api_key"]) == (
+        "https://qdrant.test",
+        "fausse-cle",
+    )

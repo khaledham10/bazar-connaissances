@@ -3,9 +3,20 @@
 from collections.abc import Sequence
 
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, PointStruct, VectorParams
+from qdrant_client.models import (
+    CreateAlias,
+    CreateAliasOperation,
+    DeleteAlias,
+    DeleteAliasOperation,
+    Distance,
+    PayloadSchemaType,
+    PointStruct,
+    VectorParams,
+)
 
-from bazar_connaissances.commun.reglages import DIMENSIONS, VECTEUR_DENSE
+from bazar_connaissances.commun.reglages import ALIAS_COURANT, DIMENSIONS, VECTEUR_DENSE
+
+CHAMPS_FILTRES = ("valide_du", "valide_au")
 
 
 class IndexQdrant:
@@ -20,4 +31,18 @@ class IndexQdrant:
             nom,
             vectors_config={VECTEUR_DENSE: VectorParams(size=DIMENSIONS, distance=Distance.COSINE)},
         )
+        # Qdrant Cloud peut refuser de filtrer sur un champ qui n'est pas indexé.
+        for champ in CHAMPS_FILTRES:
+            self._client.create_payload_index(nom, champ, PayloadSchemaType.DATETIME, wait=True)
         self._client.upsert(nom, list(points), wait=True)
+
+    def activer_version(self, nom: str) -> None:
+        """Déplace l'alias en une seule opération : les agents ne voient jamais d'entre-deux."""
+        self._client.update_collection_aliases(
+            [
+                DeleteAliasOperation(delete_alias=DeleteAlias(alias_name=ALIAS_COURANT)),
+                CreateAliasOperation(
+                    create_alias=CreateAlias(collection_name=nom, alias_name=ALIAS_COURANT)
+                ),
+            ]
+        )

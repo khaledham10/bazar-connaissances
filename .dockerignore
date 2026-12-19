@@ -5,4 +5,5 @@
 !README.md
 !src
 !exceptions.toml
+!eval/questions.toml
 **/__pycache__

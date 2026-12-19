@@ -9,12 +9,12 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 WORKDIR /srv
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --frozen --no-default-groups --group pipeline --no-install-project
 # Modèles de lecture des PDF : dans l'image, pour ne pas les télécharger à chaque démarrage.
 RUN .venv/bin/docling-tools models download layout tableformer -o /srv/modeles
 COPY README.md ./
 COPY src src
-RUN uv sync --frozen --no-dev --no-editable
+RUN uv sync --frozen --no-default-groups --group pipeline --no-editable
 
 FROM python:3.12-slim-bookworm
 
@@ -23,6 +23,7 @@ WORKDIR /srv
 COPY --from=build /srv/.venv /srv/.venv
 COPY --from=build /srv/modeles /srv/modeles
 COPY exceptions.toml ./
+COPY eval/questions.toml eval/questions.toml
 
 ENV PATH="/srv/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \

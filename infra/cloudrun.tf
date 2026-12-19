@@ -53,6 +53,10 @@ resource "google_cloud_run_v2_service" "ingestion" {
         value = google_storage_bucket.corpus.name
       }
       env {
+        name  = "BUCKET_EVALUATION"
+        value = google_storage_bucket.evaluation.name
+      }
+      env {
         name  = "QDRANT_URL"
         value = var.qdrant_url
       }

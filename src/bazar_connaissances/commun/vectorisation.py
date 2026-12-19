@@ -21,12 +21,19 @@ class VectoriseurGemini:
             return list(executeur.map(self.vectoriser_document, textes))
 
     def vectoriser_document(self, texte: str) -> tuple[float, ...]:
+        return self._vectoriser(texte, usage="RETRIEVAL_DOCUMENT")
+
+    def vectoriser_question(self, question: str) -> tuple[float, ...]:
+        """Même modèle que les documents, avec le réglage prévu pour les questions."""
+        return self._vectoriser(question, usage="RETRIEVAL_QUERY")
+
+    def _vectoriser(self, texte: str, usage: str) -> tuple[float, ...]:
         """Un texte trop long lève une erreur : par défaut, sa fin serait coupée sans prévenir."""
         reponse = self._client.models.embed_content(
             model=MODELE_EMBEDDING,
             contents=texte,
             config=types.EmbedContentConfig(
-                task_type="RETRIEVAL_DOCUMENT",
+                task_type=usage,
                 output_dimensionality=DIMENSIONS,
                 auto_truncate=False,
             ),

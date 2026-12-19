@@ -1,0 +1,574 @@
+# Questions d'évaluation de la recherche, écrites sans voir le corpus, puis corrigées à la main.
+# `attendus` : morceaux qui répondent à la question ; en trouver un seul suffit.
+# Liste vide : le corpus ne contient pas la réponse.
+
+[[questions]]
+question = "Bonjour, j'ai renvoyé mon tapis, je serai remboursée sous combien de temps ?"
+date_commande = 2026-04-14
+auteur = "client"
+piege = "version"
+attendus = [
+    "REM-4@cgv-remboursements-v1",
+    "RET-7@cgv-retours-v1",
+]
+
+[[questions]]
+question = "Bonjour, j'ai renvoyé mon tapis, je serai remboursée sous combien de temps ?"
+date_commande = 2026-11-09
+auteur = "client"
+piege = "version"
+attendus = [
+    "REM-4@cgv-remboursements-v2",
+    "RET-7@cgv-retours-v2",
+    "sous-combien-de-temps-mon-remboursement-est-il-emis@faq-faq-v2",
+]
+
+[[questions]]
+question = "c'est combien la livraison chez vous ?"
+date_commande = 2026-02-18
+auteur = "client"
+piege = "version"
+attendus = [
+    "LIV-1@cgv-livraison-v1",
+    "PAI-1@cgv-paiement-v1",
+]
+
+[[questions]]
+question = "c'est combien la livraison chez vous ?"
+date_commande = 2026-11-21
+auteur = "client"
+piege = "version"
+attendus = [
+    "LIV-1@cgv-livraison-v2",
+    "PAI-1@cgv-paiement-v1",
+    "la-livraison-est-elle-payante@faq-faq-v2",
+]
+
+[[questions]]
+question = "J'ai combien de jours pour changer d'avis et vous renvoyer un article ?"
+date_commande = 2026-06-03
+auteur = "client"
+piege = "version"
+attendus = ["RET-3@cgv-retours-v1"]
+
+[[questions]]
+question = "J'ai combien de jours pour changer d'avis et vous renvoyer un article ?"
+date_commande = 2026-12-02
+auteur = "client"
+piege = "version"
+attendus = [
+    "RET-3@cgv-retours-v2",
+    "puis-je-me-retracter-apres-avoir-recu-ma-commande@faq-faq-v2",
+]
+
+[[questions]]
+question = "Si je retourne un coussin qui me plait pas, c'est moi qui paye le renvoi ?"
+date_commande = 2026-08-25
+auteur = "client"
+piege = "version"
+attendus = [
+    "RET-6@cgv-retours-v1",
+    "frais-de-retour-ret-6@procedures-reception-retours",
+]
+
+[[questions]]
+question = "Si je retourne un coussin qui me plait pas, c'est moi qui paye le renvoi ?"
+date_commande = 2026-11-16
+auteur = "client"
+piege = "version"
+attendus = [
+    "RET-6@cgv-retours-v2",
+    "frais-de-retour-ret-6@procedures-reception-retours",
+    "qui-paie-les-frais-de-retour@faq-faq-v2",
+]
+
+[[questions]]
+question = "À partir de quel montant un remboursement doit-il être validé par un responsable ?"
+date_commande = 2026-05-11
+auteur = "agent"
+piege = "version"
+attendus = ["tableau-d-habilitation@procedures-validation-remboursements#4"]
+
+[[questions]]
+question = "À partir de quel montant un remboursement doit-il être validé par un responsable ?"
+date_commande = 2026-11-27
+auteur = "agent"
+piege = "version"
+attendus = ["tableau-d-habilitation@procedures-validation-remboursements#4"]
+
+[[questions]]
+question = "Après combien de jours de retard peut-on considérer un colis comme perdu ?"
+date_commande = 2026-09-17
+auteur = "agent"
+piege = "version"
+attendus = ["LIV-6@cgv-livraison-v1"]
+
+[[questions]]
+question = "Après combien de jours de retard peut-on considérer un colis comme perdu ?"
+date_commande = 2026-12-07
+auteur = "agent"
+piege = "version"
+attendus = [
+    "LIV-6@cgv-livraison-v2",
+    "mon-colis-est-perdu-que-se-passe-t-il@faq-faq-v2",
+]
+
+[[questions]]
+question = "Quels moyens de paiement acceptez-vous ?"
+date_commande = 2026-01-22
+auteur = "client"
+piege = "faq"
+attendus = ["PAI-1@cgv-paiement-v1"]
+
+[[questions]]
+question = "Comment suivre ma commande ?"
+date_commande = 2026-05-28
+auteur = "client"
+piege = "faq"
+attendus = ["LIV-3@cgv-livraison-v1"]
+
+[[questions]]
+question = "Comment faire pour retourner un article ?"
+date_commande = 2026-09-08
+auteur = "client"
+piege = "faq"
+attendus = ["RET-3@cgv-retours-v1"]
+
+[[questions]]
+question = "En combien de temps je vais recevoir ma commande ?"
+date_commande = 2026-11-12
+auteur = "client"
+piege = "faq"
+attendus = [
+    "LIV-2@cgv-livraison-v2",
+    "combien-de-temps-faut-il-pour-etre-livre@faq-faq-v2",
+]
+
+[[questions]]
+question = "Comment contacter le service client et à quels horaires ?"
+date_commande = 2026-11-24
+auteur = "client"
+piege = "faq"
+attendus = [
+    "comment-contacter-le-service-client@faq-faq-v2",
+    "SER-1@cgv-service-client-v1",
+]
+
+[[questions]]
+question = "Est-ce que je peux annuler ma commande après l'avoir passée ?"
+date_commande = 2026-12-10
+auteur = "client"
+piege = "faq"
+attendus = [
+    "puis-je-annuler-ma-commande@faq-faq-v2",
+    "RET-1@cgv-retours-v2",
+    "statut-payee@procedures-annulation-commande",
+]
+
+[[questions]]
+question = "y'a 2 fois la même somme qui est partie de mon compte pour un seul tapis, c'est quoi ce délire ??"
+date_commande = 2026-03-24
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "PAI-5@cgv-paiement-v1",
+    "verifier-l-historique-des-paiements@procedures-double-prelevement",
+]
+
+[[questions]]
+question = "Toujours pas revu la couleur de mon argent, vous vous fichez de moi ou quoi"
+date_commande = 2026-06-15
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "REM-6@cgv-remboursements-v1",
+    "REM-5@cgv-remboursements-v1",
+    "retrouver-l-etat-du-remboursement@procedures-suivi-remboursements",
+]
+
+[[questions]]
+question = "le site me dit que mon paquet est chez moi mais y'a rien du tout, ni dans la boîte ni chez la gardienne"
+date_commande = 2026-11-30
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "LIV-7@cgv-livraison-v2",
+    "le-suivi-indique-livre-mais-je-n-ai-rien-recu-que-faire@faq-faq-v2",
+    "avant-d-ecrire-au-transporteur@procedures-enquete-transporteur",
+]
+
+[[questions]]
+question = "Ma lampe est arrivée en mille morceaux 😢 je fais quoi ?"
+date_commande = 2026-04-02
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "PRO-3@cgv-produits-v1",
+    "PRO-2@cgv-produits-v1",
+    "les-preuves@procedures-article-abime",
+    "le-choix-du-client@procedures-article-abime",
+]
+
+[[questions]]
+question = "oups j'ai mis mon ancien appart en commandant, vous pouvez rattraper le coup ?"
+date_commande = 2026-07-07
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "LIV-8@cgv-livraison-v1",
+    "adresse-erronee@procedures-adresse-et-reexpedition",
+    "tableau-des-situations-de-renvoi@procedures-adresse-et-reexpedition#3",
+]
+
+[[questions]]
+question = "Finalement il va pas du tout avec mon salon ce tapis, vous le reprenez ?"
+date_commande = 2026-10-13
+auteur = "client"
+piege = "paraphrase"
+attendus = ["RET-3@cgv-retours-v1"]
+
+[[questions]]
+question = "laissez tomber j'en veux plus, c'est encore temps de tout arrêter ?"
+date_commande = 2026-08-04
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "RET-1@cgv-retours-v1",
+    "statut-payee@procedures-annulation-commande",
+    "statut-en-preparation@procedures-annulation-commande",
+]
+
+[[questions]]
+question = "ma carte passe pas, j'ai essayé 3 fois et ça bloque à chaque coup"
+date_commande = 2026-01-29
+auteur = "client"
+piege = "paraphrase"
+attendus = ["PAI-3@cgv-paiement-v1"]
+
+[[questions]]
+question = "Ça fait une éternité que j'attends mon plateau, il s'est évaporé dans la nature ou bien ?"
+date_commande = 2026-05-06
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "LIV-4@cgv-livraison-v1",
+    "LIV-6@cgv-livraison-v1",
+]
+
+[[questions]]
+question = "franchement après toute cette galère vous pourriez me faire une petite fleur non ?"
+date_commande = 2026-09-22
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "REM-9@cgv-remboursements-v1",
+    "LIV-5@cgv-livraison-v1",
+    "tableau-d-habilitation@procedures-validation-remboursements#6",
+]
+
+[[questions]]
+question = "J'ai reçu un truc bleu alors que sur la photo c'était vert, c'est pas du tout ce que j'avais choisi"
+date_commande = 2026-11-04
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "PRO-3@cgv-produits-v1",
+    "le-choix-du-client@procedures-article-abime",
+    "l-article-artisanal@procedures-article-abime",
+]
+
+[[questions]]
+question = "Je veux pas de bon d'achat moi, je veux que ça revienne sur ma carte, c'est possible ?"
+date_commande = 2026-12-08
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "REM-8@cgv-remboursements-v2",
+    "REM-2@cgv-remboursements-v2",
+    "puis-je-choisir-un-avoir-a-la-place-d-un-remboursement@faq-faq-v2",
+    "sur-quel-compte-suis-je-rembourse@faq-faq-v2",
+]
+
+[[questions]]
+question = "On tourne en rond depuis des semaines avec vous, y'a quelqu'un de neutre qui peut trancher ?"
+date_commande = 2026-03-17
+auteur = "client"
+piege = "paraphrase"
+attendus = []
+
+[[questions]]
+question = "j'ai marché dessus 2-3 jours pour voir ce que ça donnait, je peux quand meme vous le rendre ?"
+date_commande = 2026-11-13
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "RET-4@cgv-retours-v2",
+    "etat-des-articles-et-depreciation-ret-4@procedures-reception-retours",
+]
+
+[[questions]]
+question = "Le pouf s'est décousu tout seul au bout de quelques mois, je suis censée le mettre à la poubelle ?"
+date_commande = 2026-02-03
+auteur = "client"
+piege = "paraphrase"
+attendus = [
+    "PRO-5@cgv-produits-v1",
+    "PRO-3@cgv-produits-v1",
+]
+
+[[questions]]
+question = "Ce client nous fait le coup du carton vide pour la troisième fois, je sens l'embrouille : comment je gère ?"
+date_commande = 2026-10-20
+auteur = "agent"
+piege = "paraphrase"
+attendus = [
+    "l-examen-par-un-conseiller@procedures-reclamations-repetees",
+    "les-signaux-a-reperer@procedures-reclamations-repetees",
+    "objet-et-principe@procedures-reclamations-repetees",
+    "SER-8@cgv-service-client-v1",
+    "attention@procedures-reception-retours",
+]
+
+[[questions]]
+question = "Bonjour, mon vase est arrivé fêlé, quelles photos je dois vous envoyer svp ?"
+date_commande = 2026-01-13
+auteur = "client"
+piege = "aucun"
+attendus = [
+    "PRO-2@cgv-produits-v1",
+    "les-preuves@procedures-article-abime",
+]
+
+[[questions]]
+question = "J'ai écrit au service client hier et tjs pas de réponse, vous répondez en combien de temps normalement ?"
+date_commande = 2026-06-24
+auteur = "client"
+piege = "aucun"
+attendus = [
+    "SER-3@cgv-service-client-v1",
+    "le-delai-de-reponse@procedures-guide-reponses-client",
+]
+
+[[questions]]
+question = "Bonsoir, mon colis devait arriver la semaine dernière et il n'est toujours pas là. Que pouvez-vous faire ?"
+date_commande = 2026-12-01
+auteur = "client"
+piege = "aucun"
+attendus = [
+    "LIV-4@cgv-livraison-v2",
+    "mon-colis-est-en-retard-que-puis-je-faire@faq-faq-v2",
+]
+
+[[questions]]
+question = "Est-ce que je peux payer mon tapis en plusieurs fois ?"
+date_commande = 2026-08-12
+auteur = "client"
+piege = "aucun"
+attendus = []
+
+[[questions]]
+question = "Bonjour, le miroir que j'ai acheté a un défaut, est-ce qu'il est sous garantie ?"
+date_commande = 2026-04-21
+auteur = "client"
+piege = "aucun"
+attendus = [
+    "PRO-5@cgv-produits-v1",
+    "PRO-3@cgv-produits-v1",
+]
+
+[[questions]]
+question = "Vous m'avez proposé un avoir, il est valable jusqu'à quand ?"
+date_commande = 2026-07-15
+auteur = "client"
+piege = "aucun"
+attendus = ["REM-8@cgv-remboursements-v1"]
+
+[[questions]]
+question = "La commande est déjà expédiée et le client demande son annulation. Quelle est la marche à suivre ?"
+date_commande = 2026-05-19
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "statut-expediee@procedures-annulation-commande",
+    "RET-2@cgv-retours-v1",
+]
+
+[[questions]]
+question = "La commande est encore en préparation : le client peut-il l'annuler sans frais ?"
+date_commande = 2026-11-06
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "RET-1@cgv-retours-v2",
+    "statut-en-preparation@procedures-annulation-commande",
+    "puis-je-annuler-ma-commande@faq-faq-v2",
+]
+
+[[questions]]
+question = "Quel montant maximal puis-je accorder à titre de geste commercial sans accord de ma hiérarchie ?"
+date_commande = 2026-03-30
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "tableau-d-habilitation@procedures-validation-remboursements#6",
+    "LIV-5@cgv-livraison-v1",
+]
+
+[[questions]]
+question = "Quelles conditions un dossier doit-il remplir pour ouvrir droit à un geste commercial ?"
+date_commande = 2026-09-02
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "LIV-5@cgv-livraison-v1",
+    "REM-9@cgv-remboursements-v1",
+    "tableau-d-habilitation@procedures-validation-remboursements#6",
+]
+
+[[questions]]
+question = "À quel moment faut-il ouvrir une enquête auprès du transporteur pour un colis marqué livré mais contesté par le client ?"
+date_commande = 2026-06-10
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "LIV-7@cgv-livraison-v1",
+    "avant-d-ecrire-au-transporteur@procedures-enquete-transporteur",
+]
+
+[[questions]]
+question = "Le colis nous est revenu à cause d'une adresse erronée saisie par le client. Qui prend en charge la réexpédition ?"
+date_commande = 2026-11-19
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "LIV-8@cgv-livraison-v2",
+    "colis-revenu-chez-nous-liv-8@procedures-adresse-et-reexpedition",
+    "tableau-des-situations-de-renvoi@procedures-adresse-et-reexpedition",
+]
+
+[[questions]]
+question = "Quels points l'entrepôt doit-il contrôler à la réception d'un article retourné ?"
+date_commande = 2026-02-25
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "controle-a-l-arrivee-du-colis@procedures-reception-retours",
+    "etat-des-articles-et-depreciation-ret-4@procedures-reception-retours",
+]
+
+[[questions]]
+question = "L'article retourné présente des traces d'usage. Peut-on réduire le montant remboursé ?"
+date_commande = 2026-12-14
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "RET-4@cgv-retours-v2",
+    "etat-des-articles-et-depreciation-ret-4@procedures-reception-retours",
+]
+
+[[questions]]
+question = "Le client signale un double prélèvement sur sa carte. Quelles vérifications effectuer avant de le rembourser ?"
+date_commande = 2026-07-28
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "verifier-l-historique-des-paiements@procedures-double-prelevement",
+    "verifier-l-historique-des-paiements@procedures-double-prelevement#2",
+    "PAI-5@cgv-paiement-v1",
+]
+
+[[questions]]
+question = "Le remboursement apparaît comme émis dans le dossier, mais le client affirme ne rien avoir reçu. Que dois-je lui répondre ?"
+date_commande = 2026-10-01
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "REM-6@cgv-remboursements-v1",
+    "REM-5@cgv-remboursements-v1",
+    "tableau-de-decision@procedures-suivi-remboursements#2",
+    "tableau-de-decision@procedures-suivi-remboursements#3",
+    "tableau-de-decision@procedures-suivi-remboursements#4",
+    "quoi-dire-au-client@procedures-suivi-remboursements",
+]
+
+[[questions]]
+question = "À partir de combien de réclamations un compte client doit-il être signalé comme suspect ?"
+date_commande = 2026-04-28
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "les-signaux-a-reperer@procedures-reclamations-repetees",
+    "SER-8@cgv-service-client-v1",
+]
+
+[[questions]]
+question = "Quel ton adopter dans la réponse à un client en colère ?"
+date_commande = 2026-08-19
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "le-ton@procedures-guide-reponses-client",
+    "le-client-en-detresse-et-le-passage-a-un-conseiller@procedures-guide-reponses-client",
+    "SER-9@cgv-service-client-v1",
+]
+
+[[questions]]
+question = "Quelles formulations faut-il éviter lorsqu'on annonce un refus à un client ?"
+date_commande = 2026-01-07
+auteur = "agent"
+piege = "aucun"
+attendus = ["formulations-selon-la-situation@procedures-guide-reponses-client#6"]
+
+[[questions]]
+question = "Pour un article non conforme à la commande, doit-on proposer d'abord un échange ou un remboursement ?"
+date_commande = 2026-11-25
+auteur = "agent"
+piege = "aucun"
+attendus = [
+    "PRO-3@cgv-produits-v1",
+    "le-choix-du-client@procedures-article-abime",
+]
+
+# Codes exacts : à réactiver avec la recherche par mots (vecteurs creux).
+
+# [[questions]]
+# question = "Que prévoit la règle REM-2 ?"
+# date_commande = 2026-03-05
+# auteur = "agent"
+# piege = "code"
+# attendus = ["REM-2@cgv-remboursements-v1"]
+
+# [[questions]]
+# question = "Peux-tu me rappeler le contenu de LIV-3 avant que je réponde au client ?"
+# date_commande = 2026-11-18
+# auteur = "agent"
+# piege = "code"
+# attendus = ["LIV-3@cgv-livraison-v2"]
+
+# [[questions]]
+# question = "Mon collègue a noté « refus selon RET-5 » dans le dossier, à quoi cela correspond-il ?"
+# date_commande = 2026-07-20
+# auteur = "agent"
+# piege = "code"
+# attendus = ["RET-5@cgv-retours-v1"]
+
+# [[questions]]
+# question = "PAI-1 : texte complet de la règle, s'il te plaît."
+# date_commande = 2026-02-09
+# auteur = "agent"
+# piege = "code"
+# attendus = ["PAI-1@cgv-paiement-v1"]
+
+# [[questions]]
+# question = "Dans quels cas faut-il appliquer PRO-4 ?"
+# date_commande = 2026-10-06
+# auteur = "agent"
+# piege = "code"
+# attendus = ["PRO-4@cgv-produits-v1"]
+
+# [[questions]]
+# question = "J'ai besoin de l'énoncé de SER-6 pour justifier ma décision."
+# date_commande = 2026-12-04
+# auteur = "agent"
+# piege = "code"
+# attendus = ["SER-6@cgv-service-client-v1"]
