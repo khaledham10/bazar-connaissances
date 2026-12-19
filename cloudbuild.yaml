@@ -1,5 +1,11 @@
-# À chaque push sur main : style et tests. Ne déploie rien pour l'instant.
-# Déclencheur et compte de service : infra/cloudbuild.tf.
+# À chaque push sur main : style et tests, puis image étiquetée par commit, déployée sur Cloud Run.
+# Une étape en échec arrête tout : la version en service ne change pas.
+# Déployer ne lance pas d'ingestion. Déclencheur et droits : infra/cloudbuild.tf.
+
+substitutions:
+  _REGION: europe-west1
+  _SERVICE: connaissances-ingestion
+  _IMAGE: europe-west1-docker.pkg.dev/${PROJECT_ID}/bazar-connaissances/ingestion
 
 steps:
   - id: qualite
@@ -13,6 +19,27 @@ steps:
         uv run ruff format --check . &&
         uv run pytest
 
-timeout: 1200s
+  - id: image
+    name: gcr.io/cloud-builders/docker
+    env: [DOCKER_BUILDKIT=1]
+    args: [build, "--file=docker/ingestion.Dockerfile", "--tag=${_IMAGE}:${SHORT_SHA}", .]
+
+  - id: publication
+    name: gcr.io/cloud-builders/docker
+    args: [push, "${_IMAGE}:${SHORT_SHA}"]
+
+  - id: deploiement
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_IMAGE}:${SHORT_SHA}
+      - --region=${_REGION}
+      - --quiet
+
+timeout: 2400s
 options:
   logging: CLOUD_LOGGING_ONLY
+  dynamicSubstitutions: true

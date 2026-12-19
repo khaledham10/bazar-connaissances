@@ -13,13 +13,28 @@ dev = [
 pipeline = [
     "beautifulsoup4>=4.12",
     "docling>=2",
+    "fastapi>=0.115",
     "google-cloud-storage>=3",
     "google-genai>=1.66",
     "qdrant-client>=1.12",
+    # Utilisés par Docling, déclarés ici pour choisir leur version processeur sous Linux.
+    "torch>=2",
+    "torchvision>=0.17",
+    "uvicorn>=0.30",
 ]
 
 [tool.uv]
 default-groups = ["dev", "pipeline"]
+
+# Par défaut, PyTorch pour Linux embarque les pilotes de cartes graphiques, inutiles ici.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+torchvision = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
 
 [build-system]
 requires = ["hatchling"]

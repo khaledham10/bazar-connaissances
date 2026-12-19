@@ -1,0 +1,8 @@
+# Tout est exclu, sauf ce que le Dockerfile copie.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!exceptions.toml
+**/__pycache__
