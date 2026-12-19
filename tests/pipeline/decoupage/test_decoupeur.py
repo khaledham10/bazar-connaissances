@@ -57,3 +57,14 @@ def test_chaque_ligne_de_tableau_est_un_morceau_avec_ses_entetes():
         Morceau(contexte, "Transporteur : DPD\nDélai : 11 jours", page=2),
         Morceau(contexte, "Transporteur : GLS\nDélai : 13 jours", page=2),
     )
+
+
+def test_une_section_trop_longue_donne_plusieurs_morceaux_de_meme_contexte():
+    morceaux = decouper_en_morceaux(
+        document(Titre("Enquête"), Texte("a" * 1000), Texte("b" * 1000))
+    )
+
+    assert morceaux == (
+        Morceau("Remboursements › Enquête", "a" * 1000),
+        Morceau("Remboursements › Enquête", "b" * 1000),
+    )

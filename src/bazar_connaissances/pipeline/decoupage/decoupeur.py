@@ -4,6 +4,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from bazar_connaissances.pipeline.decoupage.modeles import Morceau
+from bazar_connaissances.pipeline.decoupage.recoupeur import recouper_si_trop_long
 from bazar_connaissances.pipeline.lecture.modeles import (
     DocumentLu,
     LigneTableau,
@@ -43,16 +44,16 @@ def _convertir_en_morceaux(section: Section) -> Iterator[Morceau]:
     textes = [bloc for bloc in section.blocs if isinstance(bloc, Texte)]
     lignes = [bloc for bloc in section.blocs if isinstance(bloc, LigneTableau)]
     if textes:
-        yield _reunir_textes(section.contexte, textes)
+        yield from recouper_si_trop_long(_reunir_textes_en_morceau(section.contexte, textes))
     for ligne in lignes:
-        yield _convertir_ligne(section.contexte, ligne)
+        yield _convertir_ligne_en_morceau(section.contexte, ligne)
 
 
-def _reunir_textes(contexte: str, textes: list[Texte]) -> Morceau:
+def _reunir_textes_en_morceau(contexte: str, textes: list[Texte]) -> Morceau:
     contenu = "\n".join(texte.texte for texte in textes)
     return Morceau(contexte, contenu, textes[0].page)
 
 
-def _convertir_ligne(contexte: str, ligne: LigneTableau) -> Morceau:
+def _convertir_ligne_en_morceau(contexte: str, ligne: LigneTableau) -> Morceau:
     contenu = "\n".join(f"{entete} : {valeur}" for entete, valeur in ligne.cellules.items())
     return Morceau(contexte, contenu, ligne.page)
