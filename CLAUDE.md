@@ -13,6 +13,18 @@ RAG monté à la main pour apprendre : pas de service RAG géré (RAG Engine, Ve
 Tout le reste (périmètre, stack, déploiement) est défini au fil des changements OpenSpec.
 Ne rien supposer qui n'ait pas été décidé dans un changement validé.
 
+## Validation avant tout code
+
+**N'écris, ne modifie et ne supprime aucun code sans la validation explicite de l'utilisateur.**
+
+1. Présente d'abord ce que tu vas faire : fichiers touchés, rôle de chacun, choix importants et
+   extrait du code clé.
+2. Attends son accord. Une question, une remarque ou un silence n'est pas un accord.
+3. Fais seulement ce qui a été validé. Tout ajout ou changement de plan repasse par l'étape 1.
+
+Cela vaut aussi pour les tests, les dépendances, la configuration et les corrections de bugs.
+Lire le code et lancer les tests ou le linter reste libre.
+
 ## Façon de travailler : OpenSpec
 
 - `openspec/specs/` : comportement actuel (source de vérité).
