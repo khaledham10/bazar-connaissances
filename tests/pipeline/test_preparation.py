@@ -12,8 +12,9 @@ from bazar_connaissances.pipeline.lecture.modeles import (
     Texte,
     Titre,
 )
-from bazar_connaissances.pipeline.metadonnees import MetadonneesIncompletes, Periode
-from bazar_connaissances.pipeline.preparation import MorceauPret, preparer_corpus, preparer_morceaux
+from bazar_connaissances.pipeline.metadonnees.modeles import MetadonneesIncompletes, Periode
+from bazar_connaissances.pipeline.modeles import MorceauPret
+from bazar_connaissances.pipeline.preparation import preparer_corpus, preparer_morceaux
 
 
 def test_chaque_morceau_herite_des_metadonnees_de_son_document():

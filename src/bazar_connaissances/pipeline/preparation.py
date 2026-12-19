@@ -1,9 +1,6 @@
 """Assemble le découpage et les métadonnées : des morceaux prêts à être vectorisés."""
 
-from dataclasses import dataclass
-
 from bazar_connaissances.pipeline.decoupage.decoupeur import decouper_en_morceaux
-from bazar_connaissances.pipeline.decoupage.modeles import Morceau
 from bazar_connaissances.pipeline.lecture.lecteur import LecteurDocling
 from bazar_connaissances.pipeline.lecture.modeles import (
     DocumentLu,
@@ -12,32 +9,10 @@ from bazar_connaissances.pipeline.lecture.modeles import (
     Rejet,
 )
 from bazar_connaissances.pipeline.lecture.source import SourceCorpus
-from bazar_connaissances.pipeline.metadonnees import (
-    MetadonneesIncompletes,
-    Periode,
-    deduire_metadonnees,
-    lire_periode_de_ligne,
-)
-
-
-@dataclass(frozen=True)
-class MorceauPret:
-    """Morceau accompagné de son fichier d'origine et de ce qui permet de le filtrer."""
-
-    morceau: Morceau
-    chemin: str
-    visibilite: str
-    priorite: int
-    periode: Periode
-
-
-@dataclass(frozen=True)
-class CorpusPret:
-    """Résultat de la préparation : ce qui est prêt, en erreur, et écarté volontairement."""
-
-    morceaux: tuple[MorceauPret, ...]
-    rejets: tuple[Rejet, ...]
-    ignores: tuple[str, ...]
+from bazar_connaissances.pipeline.metadonnees.modeles import MetadonneesIncompletes, Periode
+from bazar_connaissances.pipeline.metadonnees.origines import deduire_metadonnees
+from bazar_connaissances.pipeline.metadonnees.periodes import lire_periode_de_ligne
+from bazar_connaissances.pipeline.modeles import CorpusPret, MorceauPret
 
 
 def preparer_corpus(

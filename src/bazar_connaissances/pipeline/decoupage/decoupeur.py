@@ -1,13 +1,12 @@
 """Coupe un document en morceaux en suivant sa structure : titres et lignes de tableau."""
 
 from collections.abc import Iterator
-from dataclasses import dataclass
 
 from bazar_connaissances.pipeline.decoupage.identifiants import (
     nommer_section,
     numeroter_doublons,
 )
-from bazar_connaissances.pipeline.decoupage.modeles import Morceau
+from bazar_connaissances.pipeline.decoupage.modeles import Morceau, Section
 from bazar_connaissances.pipeline.decoupage.recoupeur import recouper_si_trop_long
 from bazar_connaissances.pipeline.lecture.modeles import (
     DocumentLu,
@@ -15,15 +14,6 @@ from bazar_connaissances.pipeline.lecture.modeles import (
     Texte,
     Titre,
 )
-
-
-@dataclass(frozen=True)
-class Section:
-    """Blocs situés entre un titre et le suivant."""
-
-    identifiant: str
-    contexte: str
-    blocs: tuple[Texte | LigneTableau, ...]
 
 
 def decouper_en_morceaux(document: DocumentLu) -> tuple[Morceau, ...]:

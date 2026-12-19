@@ -1,7 +1,18 @@
-"""Ce qui sort du découpage."""
+"""Les étapes du découpage : un document donne des sections, puis des morceaux."""
 
 from dataclasses import dataclass
 from hashlib import sha256
+
+from bazar_connaissances.pipeline.lecture.modeles import LigneTableau, Texte
+
+
+@dataclass(frozen=True)
+class Section:
+    """Blocs situés entre un titre et le suivant."""
+
+    identifiant: str
+    contexte: str
+    blocs: tuple[Texte | LigneTableau, ...]
 
 
 @dataclass(frozen=True)

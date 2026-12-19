@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from bazar_connaissances.pipeline.exceptions import lire_documents_perimes
+from bazar_connaissances.pipeline.metadonnees.exceptions import lire_documents_perimes
 
-RACINE = Path(__file__).parents[2]
+RACINE = Path(__file__).parents[3]
 
 
 @pytest.fixture

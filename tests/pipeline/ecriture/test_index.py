@@ -1,0 +1,39 @@
+import pytest
+from qdrant_client import QdrantClient
+from qdrant_client.models import PointStruct
+
+from bazar_connaissances.commun.reglages import DIMENSIONS
+from bazar_connaissances.pipeline.ecriture.index import IndexQdrant
+
+
+def vecteur(x: float, y: float) -> list[float]:
+    return [x, y] + [0.0] * (DIMENSIONS - 2)
+
+
+POINTS = [
+    PointStruct(id=1, vector={"dense": vecteur(1, 0)}, payload={"identifiant": "REM-4"}),
+    PointStruct(id=2, vector={"dense": vecteur(0, 1)}, payload={"identifiant": "LIV-1"}),
+]
+
+
+@pytest.fixture
+def client():
+    return QdrantClient(":memory:")
+
+
+def test_les_points_ecrits_se_retrouvent_du_plus_proche_au_plus_eloigne(client):
+    IndexQdrant(client).creer_version("politique_1", POINTS)
+
+    trouves = client.query_points("politique_1", query=vecteur(0.2, 0.9), using="dense").points
+
+    assert [point.payload["identifiant"] for point in trouves] == ["LIV-1", "REM-4"]
+
+
+def test_une_version_existante_n_est_jamais_ecrasee(client):
+    index = IndexQdrant(client)
+    index.creer_version("politique_1", POINTS)
+
+    with pytest.raises(ValueError, match="already exists"):
+        index.creer_version("politique_1", [])
+
+    assert client.count("politique_1").count == 2

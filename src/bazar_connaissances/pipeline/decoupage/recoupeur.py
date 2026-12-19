@@ -4,12 +4,8 @@ import re
 from collections.abc import Iterator
 from dataclasses import replace
 
+from bazar_connaissances.commun.reglages import CHEVAUCHEMENT, TAILLE_MAX
 from bazar_connaissances.pipeline.decoupage.modeles import Morceau
-
-# Estimation : seul Gemini connaît le compte exact, mais sa limite (2 048 tokens) est loin.
-CARACTERES_PAR_TOKEN = 4
-TAILLE_MAX = 400 * CARACTERES_PAR_TOKEN
-CHEVAUCHEMENT = 50 * CARACTERES_PAR_TOKEN
 
 
 def recouper_si_trop_long(morceau: Morceau) -> Iterator[Morceau]:

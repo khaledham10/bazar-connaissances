@@ -1,12 +1,11 @@
-"""Déduit les métadonnées d'un document : visibilité, priorité et période d'effet."""
+"""Lit la période d'effet d'un document ou d'une ligne de grille."""
 
 import re
 import unicodedata
-from dataclasses import dataclass
 from datetime import date
-from pathlib import PurePosixPath
 
 from bazar_connaissances.pipeline.lecture.modeles import DocumentLu, LigneTableau, Texte
+from bazar_connaissances.pipeline.metadonnees.modeles import MetadonneesIncompletes, Periode
 
 # Tout est comparé en minuscules et sans accents : voir `_normaliser_texte`.
 MOIS = (
@@ -39,71 +38,6 @@ PERIODE = re.compile(
     rf"(?:,? jusqu'au (?P<fin>{DATE}))?"
     r")\.?"
 )
-
-
-class MetadonneesIncompletes(Exception):
-    """Une métadonnée obligatoire manque. Le document est rejeté, les autres continuent."""
-
-
-@dataclass(frozen=True)
-class Origine:
-    """Ce que le dossier d'un document dit de lui. Priorité 1 : il prime sur tous les autres."""
-
-    visibilite: str
-    priorite: int
-
-
-DOSSIER_DES_GRILLES = "interne/grilles"
-ORIGINES = {
-    "public/cgv": Origine("publique", 1),
-    "interne/procedures": Origine("interne", 2),
-    DOSSIER_DES_GRILLES: Origine("interne", 2),
-    "public/faq": Origine("publique", 3),
-}
-
-
-def deduire_origine(chemin: str) -> Origine:
-    dossier = _extraire_dossier(chemin)
-    if dossier not in ORIGINES:
-        raise MetadonneesIncompletes(f"dossier inconnu : {dossier}")
-    return ORIGINES[dossier]
-
-
-def _extraire_dossier(chemin: str) -> str:
-    return str(PurePosixPath(chemin).parent)
-
-
-@dataclass(frozen=True)
-class Periode:
-    """Jours où un document s'applique, bornes comprises. Sans fin : toujours en vigueur."""
-
-    debut: date
-    fin: date | None = None
-
-
-@dataclass(frozen=True)
-class Metadonnees:
-    """Tout ce qu'on sait d'un document. Sans période : une grille, datée ligne par ligne."""
-
-    visibilite: str
-    priorite: int
-    periode: Periode | None
-
-
-def deduire_metadonnees(document: DocumentLu) -> Metadonnees:
-    source = deduire_origine(document.chemin)
-    if _extraire_dossier(document.chemin) == DOSSIER_DES_GRILLES:
-        _verifier_dates_des_lignes(document)
-        return Metadonnees(source.visibilite, source.priorite, periode=None)
-    return Metadonnees(source.visibilite, source.priorite, trouver_periode(document))
-
-
-def _verifier_dates_des_lignes(grille: DocumentLu) -> None:
-    """Une seule ligne mal datée rejette la grille : on n'applique jamais un barème à moitié."""
-    for bloc in grille.blocs:
-        if not isinstance(bloc, LigneTableau):
-            raise MetadonneesIncompletes("texte hors tableau dans une grille")
-        lire_periode_de_ligne(bloc)
 
 
 def trouver_periode(document: DocumentLu) -> Periode:

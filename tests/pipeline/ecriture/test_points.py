@@ -1,9 +1,9 @@
 from datetime import date
 
 from bazar_connaissances.pipeline.decoupage.modeles import Morceau
-from bazar_connaissances.pipeline.metadonnees import Periode
-from bazar_connaissances.pipeline.points import creer_point
-from bazar_connaissances.pipeline.preparation import MorceauPret
+from bazar_connaissances.pipeline.ecriture.points import creer_point
+from bazar_connaissances.pipeline.metadonnees.modeles import Periode
+from bazar_connaissances.pipeline.modeles import MorceauPret
 
 MORCEAU = Morceau("REM-4@cgv-remboursements-v1", "Remboursements › REM-4", "Sous 5 jours.", page=3)
 

@@ -1,5 +1,6 @@
+from bazar_connaissances.commun.reglages import TAILLE_MAX
 from bazar_connaissances.pipeline.decoupage.modeles import Morceau
-from bazar_connaissances.pipeline.decoupage.recoupeur import TAILLE_MAX, recouper_si_trop_long
+from bazar_connaissances.pipeline.decoupage.recoupeur import recouper_si_trop_long
 
 
 def phrase(lettre: str, taille: int) -> str:

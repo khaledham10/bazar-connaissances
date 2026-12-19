@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 from google.genai import types
 
-from bazar_connaissances.pipeline.vectorisation import VectoriseurGemini
+from bazar_connaissances.commun.vectorisation import VectoriseurGemini
 
 
 class ModelesSimules:

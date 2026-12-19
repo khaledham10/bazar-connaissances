@@ -5,9 +5,8 @@ from uuid import NAMESPACE_URL, uuid5
 
 from qdrant_client.models import PointStruct
 
-from bazar_connaissances.pipeline.preparation import MorceauPret
-
-VECTEUR_DENSE = "dense"
+from bazar_connaissances.commun.reglages import VECTEUR_DENSE
+from bazar_connaissances.pipeline.modeles import MorceauPret
 
 
 def creer_point(pret: MorceauPret, vecteur: Sequence[float]) -> PointStruct:
