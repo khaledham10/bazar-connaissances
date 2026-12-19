@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="utf-8">
+  <title>Annulation d'une commande : fiche réflexe</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 24mm 18mm 22mm 18mm;
+      @top-center { content: "Bazar Atlas · Procédure interne"; font: 9pt sans-serif; color: #555; }
+      @bottom-center { content: "Confidentiel · p. " counter(page) "/" counter(pages); font: 9pt sans-serif; color: #555; }
+    }
+    body { font: 10.5pt/1.45 sans-serif; color: #222; }
+    h1 { font-size: 20pt; margin: 0 0 4pt; }
+    h2 { font-size: 13pt; margin: 14pt 0 4pt; break-after: avoid; }
+    p, li { orphans: 2; widows: 2; }
+    .validity { font-style: italic; color: #444; margin: 0 0 10pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0; }
+    th, td { border: 0.5pt solid #888; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+    thead { display: table-header-group; }
+    th { background: #e8e8e8; }
+    tr { break-inside: avoid; }
+    body { font-size: 8.5pt; line-height: 1.3; }
+    h1 { font-size: 16pt; }
+    h2 { font-size: 10pt; margin: 0 0 3pt; }
+    p, li { margin: 2pt 0; }
+    ul { margin: 2pt 0; padding-left: 12pt; }
+    .grille { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 6pt 0; }
+    .bloc { box-sizing: border-box; width: 49%; border: 0.5pt solid #888; padding: 5pt 7pt; margin-bottom: 6pt; break-inside: avoid; }
+    .bloc.large { width: 100%; }
+    .bloc.oui { background: #eef4ee; }
+    .bloc.non { background: #f6eeee; }
+    .bloc.neutre { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>Annulation d'une commande : fiche réflexe</h1>
+  <p class="validity">En vigueur à compter du 1er janvier 2026</p>
+  <p>Fiche d'une page pour décider vite selon le statut de la commande. Règles de fond : <strong>RET-1</strong>, <strong>RET-2</strong>, <strong>RET-3</strong>. On lit le statut dans le back-office, jamais dans le message du client.</p>
+
+  <div class="grille">
+    <div class="bloc oui">
+      <h2>1. Statut « payée »</h2>
+      <ul>
+        <li>Non expédiée : le client peut annuler sans frais ni justification (<strong>RET-1</strong>).</li>
+        <li>Action : « annuler ». Elle rembourse tout le reste payé, sur le moyen de paiement d'origine (<strong>REM-2</strong>).</li>
+        <li>Délai d'émission : <strong>REM-4</strong>, version en vigueur à la date de la commande.</li>
+        <li>Aucune date de crédit promise (<strong>REM-5</strong>, <strong>SER-7</strong>).</li>
+      </ul>
+    </div>
+    <div class="bloc oui">
+      <h2>2. Statut « en préparation »</h2>
+      <ul>
+        <li>Le colis n'est pas expédié : même traitement que « payée » (<strong>RET-1</strong>).</li>
+        <li>Action : « annuler », sans frais ni justification demandée.</li>
+        <li>Contrôler d'abord le statut : si la commande vient de passer à « expédiée », voir le bloc 3.</li>
+        <li>Noter l'heure de la demande du client et celle de l'annulation.</li>
+      </ul>
+    </div>
+    <div class="bloc non">
+      <h2>3. Statut « expédiée »</h2>
+      <ul>
+        <li>Une commande expédiée ne peut plus être annulée (<strong>RET-2</strong>) : l'action « annuler » n'est pas possible.</li>
+        <li>Le client peut refuser le colis à la livraison ou exercer son droit de rétractation (<strong>RET-3</strong>).</li>
+        <li>Le délai de rétractation dépend de la version de <strong>RET-3</strong> en vigueur à la date de la commande.</li>
+        <li>Ne rien promettre : la suite dépend du retour du colis (procédure de réception des retours).</li>
+      </ul>
+    </div>
+    <div class="bloc non">
+      <h2>4. Statut « livrée »</h2>
+      <ul>
+        <li>Pas d'annulation : le client peut se rétracter (<strong>RET-3</strong>), dans le délai de la version en vigueur à la date de la commande.</li>
+        <li>Articles exclus : savon, huile et bougies à l'emballage ouvert (<strong>RET-5</strong>).</li>
+        <li>Frais de retour à la charge du client en cas de rétractation (<strong>RET-6</strong>).</li>
+        <li>Article abîmé, défectueux ou non conforme : ce n'est pas une rétractation (<strong>PRO-3</strong>).</li>
+      </ul>
+    </div>
+    <div class="bloc neutre">
+      <h2>5. Statut « annulée »</h2>
+      <ul>
+        <li>Rien à annuler de nouveau. Vérifier dans l'historique si le remboursement a été émis.</li>
+        <li>Émis : donner date, montant, moyen et délai de <strong>REM-5</strong>, sans date précise.</li>
+        <li>Non émis alors qu'il avait été accordé : voir la procédure de suivi des remboursements (<strong>REM-6</strong>).</li>
+        <li>Ne jamais rembourser deux fois : le total remboursé ne dépasse pas ce qui a été payé (<strong>REM-3</strong>).</li>
+      </ul>
+    </div>
+    <div class="bloc neutre">
+      <h2>6. Effet dans le back-office</h2>
+      <ul>
+        <li>« Annuler » n'existe que si la commande n'est pas expédiée.</li>
+        <li>L'annulation rembourse tout le reste payé : le total payé moins les remboursements déjà émis.</li>
+        <li>Un paiement est réussi ou refusé, rien d'autre : seuls les paiements réussis comptent.</li>
+        <li>Autres actions possibles : « rembourser », « renvoyer », « avoir » (<strong>REM-8</strong>).</li>
+      </ul>
+    </div>
+    <div class="bloc large">
+      <h2>7. Avant de répondre et à noter au dossier</h2>
+      <ul>
+        <li>Vérifier le statut, le moyen de paiement et le total des paiements réussis ; relever les remboursements déjà émis.</li>
+        <li>Dire au client ce qui est fait : annulation effectuée et remboursement émis, ou annulation impossible et options (<strong>RET-2</strong>). Aucune promesse avant décision.</li>
+        <li>Noter : statut au moment de la demande, action effectuée, montant remboursé, moyen, date. En cas de doute sur le statut ou le montant, passer le dossier à un conseiller (<strong>SER-6</strong>).</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

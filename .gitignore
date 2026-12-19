@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+.idea/
+.DS_Store
+.env
+infra/tfplan
+infra/.terraform/
+eval/runs/
+index/

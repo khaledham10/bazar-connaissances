@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="utf-8">
+  <title>Suivi des remboursements</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 24mm 18mm 22mm 18mm;
+      @top-center { content: "Bazar Atlas · Procédure interne"; font: 9pt sans-serif; color: #555; }
+      @bottom-center { content: "Confidentiel · p. " counter(page) "/" counter(pages); font: 9pt sans-serif; color: #555; }
+    }
+    body { font: 10.5pt/1.45 sans-serif; color: #222; }
+    h1 { font-size: 20pt; margin: 0 0 4pt; }
+    h2 { font-size: 13pt; margin: 14pt 0 4pt; break-after: avoid; }
+    p, li { orphans: 2; widows: 2; }
+    .validity { font-style: italic; color: #444; margin: 0 0 10pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0; }
+    th, td { border: 0.5pt solid #888; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+    thead { display: table-header-group; }
+    th { background: #e8e8e8; }
+    tr { break-inside: avoid; }
+    body { font-size: 10pt; line-height: 1.38; }
+    h2 { margin: 10pt 0 3pt; }
+    table.decision { font-size: 8.5pt; }
+    table.decision th, table.decision td { padding: 3pt 4pt; }
+    table.decision th { text-align: center; }
+    table.decision td.groupe { background: #f0f0f0; font-weight: bold; width: 12%; }
+    table.decision td.bilan { background: #fafafa; text-align: center; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Suivi des remboursements</h1>
+  <p class="validity">En vigueur à compter du 1er janvier 2026</p>
+
+  <h2>1. Objet</h2>
+  <p>Cette procédure s'applique quand un client écrit qu'il attend un remboursement : il ne l'a pas reçu, ou il ne sait pas où il en est. Elle décrit comment retrouver l'état du remboursement, quoi faire selon ce que montre l'historique, quand demander une recherche au prestataire de paiement, et quoi répondre. Les règles de fond sont <strong>REM-5</strong> et <strong>REM-6</strong> ; le moyen de remboursement relève de <strong>REM-2</strong>, le plafond de <strong>REM-3</strong> et la validation de <strong>REM-7</strong>.</p>
+
+  <h2>2. Retrouver l'état du remboursement</h2>
+  <p>Ne répondez pas de mémoire : consultez l'historique de la commande dans le back-office.</p>
+    <ol>
+    <li>Ouvrez la commande indiquée par le client et relevez son numéro, son statut et le moyen de paiement utilisé.</li>
+    <li>Cherchez un remboursement dans l'historique : a-t-il été émis, à quelle date, pour quel montant, sur quel moyen (<strong>REM-6</strong>).</li>
+    <li>S'il n'y en a pas, cherchez la décision qui devait y conduire : accordé, refusé, ou en attente de validation (<strong>REM-7</strong>).</li>
+    <li>S'il y en a un, calculez le délai bancaire de <strong>REM-5</strong> selon le moyen (PayPal, virement ou carte bancaire) à partir de la date d'émission.</li>
+  </ol>
+
+  <h2>3. Tableau de décision</h2>
+  <table class="decision">
+    <thead>
+      <tr><th rowspan="2">Cas</th><th colspan="2">Ce que montre l'historique</th><th colspan="2">Réponse</th></tr>
+      <tr><th>Émission</th><th>Délai bancaire (REM-5)</th><th>Action interne</th><th>À dire au client</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="groupe" rowspan="4">Remboursement accordé</td><td>Non émis</td><td>Sans objet</td><td>Émettre sans délai (<strong>REM-6</strong>), puis noter la date et le montant. Pour un montant soumis à validation, vérifier <strong>REM-7</strong>.</td><td>Le remboursement vient d'être émis, avec le montant et le moyen. Pas de date de crédit précise.</td></tr>
+      <tr><td>Émis</td><td>Dans les délais</td><td>Rien à émettre. Donner la date, le montant et le délai de <strong>REM-5</strong> au client.</td><td>Date d'émission, montant, moyen, et délai bancaire indicatif ; la date exacte de crédit dépend de la banque.</td></tr>
+      <tr><td>Émis</td><td>Dépassé de 5 jours ouvrés ou moins</td><td>Pas encore de recherche (<strong>REM-6</strong>). Noter la situation.</td><td>Le remboursement a été émis ; la réception dépend de la banque ; nous restons attentifs.</td></tr>
+      <tr><td>Émis</td><td>Dépassé de plus de 5 jours ouvrés</td><td>Un conseiller ouvre une recherche auprès du prestataire de paiement (<strong>REM-6</strong>) ; voir section 4.</td><td>Une recherche est ouverte auprès du prestataire de paiement ; réponse à la fin de la recherche.</td></tr>
+      <tr><td class="groupe" rowspan="2">Remboursement refusé</td><td colspan="2" class="bilan">Aucune émission</td><td>Vérifier que le motif ne relève pas de <strong>REM-1</strong> ; retrouver la décision et sa raison au dossier.</td><td>La décision et sa raison, en termes simples ; le client peut contester et demander un conseiller.</td></tr>
+      <tr><td colspan="2" class="bilan">Aucune émission (refus contesté)</td><td>Un autre conseiller ou le responsable d'équipe revoit le dossier (<strong>SER-6</strong>).</td><td>Le dossier est revu par un conseiller ; aucune issue ni date annoncée.</td></tr>
+      <tr><td class="groupe">Aucune décision</td><td colspan="4" class="bilan">Aucune décision au dossier, ou historique incohérent : ne rien émettre ni promettre, transmettre à un conseiller avec les éléments relevés.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Recherche auprès du prestataire de paiement</h2>
+  <p>Seul un conseiller ouvre la recherche, quand le délai de <strong>REM-5</strong> est dépassé de plus de 5 jours ouvrés (<strong>REM-6</strong>). Avant de l'ouvrir, vérifiez que le remboursement a bien été émis sur le moyen de paiement d'origine (<strong>REM-2</strong>). Pour la demande, relevez :</p>
+  <ul>
+    <li>le numéro de commande, le moyen de paiement et le montant du remboursement ;</li>
+    <li>la date d'émission et la référence du remboursement dans l'historique ;</li>
+    <li>le délai de <strong>REM-5</strong> applicable et la date de dépassement.</li>
+  </ul>
+  <p>N'envoyez ni ne demandez jamais un numéro de carte complet, un cryptogramme, un code reçu par SMS ou un mot de passe (<strong>PAI-8</strong>). Notez la date d'ouverture, puis le résultat de la recherche dès qu'il arrive. Si la recherche conclut à une erreur de notre côté, le dossier repasse à un conseiller ; ne ré-émettez jamais un remboursement sans contrôler le total déjà remboursé (<strong>REM-3</strong>).</p>
+
+  <h2>5. Quoi dire au client</h2>
+  <p>Donnez la date, le montant et le moyen du remboursement émis, puis le délai bancaire indicatif de <strong>REM-5</strong>. Ne promettez jamais une date précise de crédit (<strong>SER-7</strong>). Si une recherche est ouverte, dites qu'un conseiller l'a ouverte auprès du prestataire de paiement et que le client recevra une réponse à la fin de la recherche (<strong>SER-3</strong>). Si le client est inquiet ou mécontent, proposez-lui de parler à un conseiller (<strong>SER-9</strong>).</p>
+
+  <h2>6. Ce qu'on note au dossier</h2>
+  <p>Notez la date de la vérification, ce que montre l'historique (émission, date, montant, moyen), le cas du tableau retenu, l'action effectuée, la date d'ouverture et le résultat d'une recherche éventuelle, et ce qui a été dit au client.</p>
+</body>
+</html>

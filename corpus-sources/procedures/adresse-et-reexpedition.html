@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="utf-8">
+  <title>Adresse erronée et réexpédition</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 24mm 18mm 22mm 18mm;
+      @top-center { content: "Bazar Atlas · Procédure interne"; font: 9pt sans-serif; color: #555; }
+      @bottom-center { content: "Confidentiel · p. " counter(page) "/" counter(pages); font: 9pt sans-serif; color: #555; }
+    }
+    body { font: 10.5pt/1.45 sans-serif; color: #222; }
+    h1 { font-size: 20pt; margin: 0 0 4pt; }
+    h2 { font-size: 13pt; margin: 14pt 0 4pt; break-after: avoid; }
+    p, li { orphans: 2; widows: 2; }
+    .validity { font-style: italic; color: #444; margin: 0 0 10pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0; }
+    th, td { border: 0.5pt solid #888; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+    thead { display: table-header-group; }
+    th { background: #e8e8e8; }
+    tr { break-inside: avoid; }
+    @page large {
+      size: A4 landscape;
+      margin: 20mm 14mm 18mm 14mm;
+      @top-center { content: "Bazar Atlas · Procédure interne"; font: 9pt sans-serif; color: #555; }
+      @bottom-center { content: "Confidentiel · p. " counter(page) "/" counter(pages); font: 9pt sans-serif; color: #555; }
+    }
+    .paysage { page: large; break-before: page; break-after: page; }
+    .paysage h2 { margin-top: 0; }
+    table.large { font-size: 8pt; }
+    table.large td, table.large th { padding: 3pt 4pt; }
+  </style>
+</head>
+<body>
+  <h1>Adresse erronée et réexpédition</h1>
+  <p class="validity">En vigueur à compter du 1er janvier 2026</p>
+
+  <h2>1. Objet</h2>
+  <p>Cette procédure explique quoi faire quand une adresse de livraison est erronée, quand un colis revient chez nous, et quand une commande doit être renvoyée après une perte ou un article abîmé. Les règles de fond sont <strong>LIV-8</strong> (adresse), <strong>LIV-6</strong> (colis perdu), <strong>LIV-7</strong> (livré mais non reçu) et <strong>PRO-3</strong> (article abîmé). Le tableau de la page suivante résume chaque situation.</p>
+
+  <h2>2. Adresse erronée</h2>
+  <p>Le client est responsable de l'adresse qu'il a indiquée (<strong>LIV-8</strong>). Quand un client signale une erreur d'adresse, ou quand le suivi indique un problème de remise :</p>
+  <ol>
+    <li>Ouvrez la commande et relevez le statut, le transporteur, le numéro de suivi et l'adresse de livraison enregistrée.</li>
+    <li>Consultez le dernier événement de suivi : colis en transport, ou revenu chez nous.</li>
+    <li>Comparez l'adresse enregistrée avec ce que dit le client, sans le contredire : notez l'écart tel qu'il apparaît.</li>
+    <li>Demandez au client de confirmer par écrit la bonne adresse de livraison.</li>
+  </ol>
+
+  <h2>3. Colis revenu chez nous (LIV-8)</h2>
+  <p>Un colis renvoyé chez nous pour adresse erronée est réexpédié gratuitement une fois, à la bonne adresse. Avant de réexpédier, vérifiez que le colis est bien revenu, que la bonne adresse a été confirmée par écrit par le client, et qu'aucune réexpédition n'a déjà eu lieu pour cette commande. Si une réexpédition a déjà eu lieu, la gratuité de <strong>LIV-8</strong> ne s'applique pas à une nouvelle : confiez le dossier à un conseiller. Dans le back-office, la réexpédition correspond à l'action « renvoyer ».</p>
+
+  <div class="paysage">
+    <h2>4. Tableau des situations de renvoi</h2>
+    <table class="large">
+      <thead>
+        <tr><th>Situation</th><th>Règle</th><th>Statut de la commande requis</th><th>Choix du client</th><th>Action dans le back-office</th><th>Frais d'envoi du renvoi</th><th>À vérifier avant</th><th>Retour de l'article</th><th>À noter au dossier</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Adresse erronée, colis revenu chez nous</td><td>LIV-8</td><td>Expédiée</td><td>Confirme la bonne adresse par écrit</td><td>« renvoyer »</td><td>Gratuit, une seule fois</td><td>Colis bien revenu ; adresse confirmée ; pas de réexpédition déjà faite</td><td>Sans objet</td><td>Date de retour du colis, ancienne et nouvelle adresse confirmée, date du renvoi</td></tr>
+        <tr><td>Adresse erronée, colis déjà réexpédié une fois</td><td>LIV-8</td><td>Expédiée</td><td>Nouvelle demande de réexpédition</td><td>Aucune avant avis d'un conseiller</td><td>Gratuité de LIV-8 déjà utilisée</td><td>Historique des renvois de la commande</td><td>Sans objet</td><td>Demande du client, renvoi précédent, transmission au conseiller</td></tr>
+        <tr><td>Adresse erronée, colis encore en transport</td><td>LIV-8, LIV-3</td><td>Expédiée</td><td>Signale l'erreur</td><td>Aucune pour l'instant</td><td>Sans objet</td><td>Dernier événement de suivi ; retour du colis chez nous</td><td>Sans objet</td><td>Signalement, statut du suivi, adresse confirmée par écrit</td></tr>
+        <tr><td>Colis perdu : le client choisit le renvoi</td><td>LIV-6</td><td>Expédiée</td><td>Renvoi de la commande</td><td>« renvoyer »</td><td>Gratuit</td><td>Colis déclaré perdu (enquête conclue ou limite de LIV-6) ; adresse confirmée</td><td>Sans objet</td><td>Conclusion de l'enquête, choix du client, date du renvoi</td></tr>
+        <tr><td>Colis perdu : le client choisit le remboursement</td><td>LIV-6</td><td>Expédiée</td><td>Remboursement intégral</td><td>« rembourser » (pas de renvoi)</td><td>Sans objet</td><td>Colis déclaré perdu ; total déjà remboursé (REM-3)</td><td>Sans objet</td><td>Choix du client, montant, moyen, validation (REM-7)</td></tr>
+        <tr><td>Livré mais non reçu, enquête : colis non remis</td><td>LIV-7</td><td>Expédiée</td><td>Renvoi ou remboursement</td><td>« renvoyer » ou « rembourser »</td><td>Gratuit si renvoi</td><td>Confirmation écrite du client ; conclusion de l'enquête</td><td>Sans objet</td><td>Confirmation écrite, résultat de l'enquête, choix du client</td></tr>
+        <tr><td>Article abîmé, le client choisit le remplacement</td><td>PRO-3</td><td>Expédiée</td><td>Remplacement</td><td>« renvoyer »</td><td>Gratuit, article identique</td><td>Preuve reçue (PRO-2) ; article disponible</td><td>Selon PRO-4 : à nos frais, jamais sous 30 €</td><td>Preuves, choix du client, décision sur le retour</td></tr>
+        <tr><td>Article abîmé, article plus disponible</td><td>PRO-3</td><td>Expédiée</td><td>Aucun : remboursement</td><td>« rembourser »</td><td>Sans objet</td><td>Indisponibilité constatée ; total déjà remboursé (REM-3)</td><td>Selon PRO-4</td><td>Constat d'indisponibilité, montant, validation (REM-7)</td></tr>
+        <tr><td>Commande non expédiée (payée ou en préparation)</td><td>RET-1</td><td>Non expédiée : renvoi impossible</td><td>Annulation possible</td><td>« annuler »</td><td>Sans objet</td><td>Statut de la commande dans le back-office</td><td>Sans objet</td><td>Statut constaté, annulation et remboursement</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Vérifications avant de renvoyer</h2>
+  <p>Un renvoi n'est possible que si la commande a été expédiée. Avant d'utiliser l'action « renvoyer », contrôlez dans l'ordre :</p>
+  <ol>
+    <li>le statut de la commande : « expédiée » ; une commande non expédiée s'annule, elle ne se renvoie pas ;</li>
+    <li>le motif du renvoi et la règle correspondante : <strong>LIV-8</strong>, <strong>LIV-6</strong>, <strong>LIV-7</strong> ou <strong>PRO-3</strong> ;</li>
+    <li>le choix du client, quand la règle lui en laisse un : renvoi ou remboursement, remplacement ou remboursement ;</li>
+    <li>l'adresse de livraison, confirmée par écrit par le client si elle est en cause ;</li>
+    <li>l'historique de la commande : un renvoi ou un remboursement déjà effectué pour le même problème ne se double pas (<strong>REM-3</strong>) ;</li>
+    <li>pour un article abîmé, la disponibilité d'un article identique ; sinon l'article est remboursé (<strong>PRO-3</strong>).</li>
+  </ol>
+
+  <h2>6. Quoi dire et quoi noter</h2>
+  <p>Dites au client ce qui est fait : renvoi enregistré, ou vérification en cours. Ne promettez aucune date de livraison (<strong>LIV-2</strong>, <strong>SER-7</strong>) ni aucun geste. Ne demandez jamais de donnée interdite par <strong>PAI-8</strong>. Notez le motif, la règle appliquée, le choix du client, l'adresse confirmée, la date du renvoi et le transporteur utilisé parmi Colissimo, Chronopost, Mondial Relay, DPD et GLS. En cas de doute, transmettez le dossier à un conseiller (<strong>SER-6</strong>).</p>
+</body>
+</html>

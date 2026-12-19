@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="utf-8">
+  <title>Guide des réponses au client</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 24mm 18mm 22mm 18mm;
+      @top-center { content: "Bazar Atlas · Procédure interne"; font: 9pt sans-serif; color: #555; }
+      @bottom-center { content: "Confidentiel · p. " counter(page) "/" counter(pages); font: 9pt sans-serif; color: #555; }
+    }
+    body { font: 10.5pt/1.45 sans-serif; color: #222; }
+    h1 { font-size: 20pt; margin: 0 0 4pt; }
+    h2 { font-size: 13pt; margin: 14pt 0 4pt; break-after: avoid; }
+    p, li { orphans: 2; widows: 2; }
+    .validity { font-style: italic; color: #444; margin: 0 0 10pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0; }
+    th, td { border: 0.5pt solid #888; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+    thead { display: table-header-group; }
+    th { background: #e8e8e8; }
+    tr { break-inside: avoid; }
+    .couverture { break-after: page; padding-top: 70mm; }
+    .couverture h1 { font-size: 30pt; margin-bottom: 14pt; }
+    .couverture .meta { font-size: 12pt; line-height: 1.8; margin: 0 0 18pt; }
+    .sommaire { break-after: page; }
+    .sommaire ol { list-style: none; padding: 0; margin: 10pt 0; font-size: 11pt; }
+    .sommaire li { margin: 7pt 0; }
+    .sommaire a { color: #222; text-decoration: none; }
+    .sommaire a::after { content: leader('.') target-counter(attr(href url), page); }
+    .historique { break-before: page; }
+    .exemple { border-left: 3pt solid #888; background: #f4f4f4; padding: 4pt 8pt; margin: 6pt 0; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="couverture">
+    <h1>Guide des réponses au client</h1>
+    <p class="meta"><strong>Équipe :</strong> Opérations service client<br><strong>Version :</strong> 1.0<br><strong>Type :</strong> Procédure interne</p>
+    <p class="validity">En vigueur à compter du 1er janvier 2026</p>
+  </div>
+
+  <div class="sommaire">
+    <h2>Sommaire</h2>
+    <ol>
+      <li><a href="#s1">1. Objet et principes</a></li>
+      <li><a href="#s2">2. Le ton</a></li>
+      <li><a href="#s3">3. Les langues</a></li>
+      <li><a href="#s4">4. Le délai de réponse</a></li>
+      <li><a href="#s5">5. Structure d'un bon message</a></li>
+      <li><a href="#s6">6. Formulations selon la situation</a></li>
+      <li><a href="#s7">7. Ce qu'on ne promet jamais</a></li>
+      <li><a href="#s8">8. Les données interdites</a></li>
+      <li><a href="#s9">9. Le client en détresse et le passage à un conseiller</a></li>
+      <li><a href="#s10">10. Historique des versions</a></li>
+    </ol>
+  </div>
+
+  <h1>Guide des réponses au client</h1>
+  <p class="validity">En vigueur à compter du 1er janvier 2026</p>
+
+  <h2 id="s1">1. Objet et principes</h2>
+  <p>Ce guide donne la manière de répondre aux clients qui écrivent au service client : le ton, la langue, le délai, et des formulations conseillées ou à éviter pour les situations les plus fréquentes. Il ne fixe aucune règle de fond : celles-ci sont dans les conditions générales, citées par leur identifiant. Les procédures voisines (double prélèvement, enquête auprès du transporteur, article abîmé, validation des remboursements) disent quoi décider ; ce guide dit comment l'écrire.</p>
+  <p>Trois principes valent pour tous les messages. Un message est <strong>factuel</strong> : il s'appuie sur ce que montre le back-office, jamais sur une supposition. Il est <strong>honnête</strong> : il dit ce qui est fait, ce qui reste à faire et ce qu'on ne sait pas encore. Il est <strong>sans engagement non prévu</strong> : il ne promet rien que les conditions ne prévoient pas (voir la section 7).</p>
+
+  <h2 id="s2">2. Le ton</h2>
+  <p>Nous restons courtois en toute circonstance (<strong>SER-9</strong>). Concrètement :</p>
+  <ul>
+    <li>Écrivez des phrases courtes, dans l'ordre : ce qui a été constaté, ce qui est fait, ce qui se passe ensuite.</li>
+    <li>Reprenez la situation du client avec ses mots, sans les corriger : le client doit voir qu'on a lu son message.</li>
+    <li>Remerciez pour la patience ou les précisions fournies, sans excès.</li>
+    <li>Évitez le jargon interne (noms d'actions du back-office, identifiants de règles) : dites « remboursement », « avoir », « renvoi » plutôt que le nom d'un écran.</li>
+    <li>Ne contredisez jamais le client sur un ton sec, même quand l'historique lui donne tort : exposez les faits et ce que nous pouvons faire.</li>
+    <li>Ne laissez jamais entendre que le client exagère, se trompe volontairement ou cherche à profiter de la situation.</li>
+  </ul>
+
+  <h2 id="s3">3. Les langues</h2>
+  <p>Nous répondons dans la langue du client : français, arabe ou darija (<strong>SER-2</strong>). Repérez la langue du premier message et gardez-la pour toute la conversation, sauf si le client en change. Les mêmes principes de ton et de contenu s'appliquent dans chaque langue, ainsi que les mêmes interdictions : une formulation qui serait une promesse en français en reste une en arabe ou en darija.</p>
+  <p>Pour les informations précises (montant, date, moyen de paiement, numéro de commande, statut), recopiez-les exactement depuis le back-office plutôt que de les reformuler. Si un message du client est ambigu à cause de la langue, demandez-lui poliment de préciser le point en cause au lieu de deviner. Un vocal, une photo ou un document reçu dans une autre langue que la réponse ne change rien au traitement de la réclamation (<strong>SER-1</strong>).</p>
+
+  <h2 id="s4">4. Le délai de réponse</h2>
+  <p>Nous répondons sous 24 heures ouvrées (<strong>SER-3</strong>). Une réclamation qui demande une enquête, auprès du transporteur ou du prestataire de paiement, reçoit une première réponse dans ce délai, puis une réponse définitive à la fin de l'enquête.</p>
+  <p>La première réponse d'une réclamation avec enquête doit donc dire trois choses : que le dossier est pris en compte, ce qui va être vérifié, et que le client recevra une réponse définitive à la fin de l'enquête. Elle ne donne ni date de fin d'enquête ni issue annoncée. Quand le client relance avant la fin de l'enquête, répondez-lui aussi dans le délai, même pour dire que l'enquête est en cours.</p>
+
+  <h2 id="s5">5. Structure d'un bon message</h2>
+  <ol>
+    <li><strong>Accusé de lecture</strong> : une phrase qui reprend la demande (« Vous nous signalez... »).</li>
+    <li><strong>Constat</strong> : ce que montre le back-office, avec les chiffres exacts (date, montant, moyen, statut).</li>
+    <li><strong>Action</strong> : ce qui a été fait, ou ce qui va être vérifié et par qui.</li>
+    <li><strong>Suite</strong> : ce que le client a éventuellement à fournir (pièce autorisée par <strong>SER-4</strong>) et la prochaine réponse qu'il recevra.</li>
+    <li><strong>Ouverture</strong> : le client peut demander à parler à un conseiller à tout moment (<strong>SER-6</strong>).</li>
+  </ol>
+  <p>Une pièce demandée au client est toujours justifiée par le cas : photo ou vidéo pour un article abîmé, relevé bancaire au numéro de carte masqué pour un double prélèvement, confirmation écrite pour un colis non reçu (<strong>SER-4</strong>).</p>
+
+  <h2 id="s6">6. Formulations selon la situation</h2>
+  <p>Le tableau donne, pour chaque situation, ce qu'on privilégie et ce qu'on évite. Les exemples de message ne contiennent volontairement aucune promesse : adaptez-les aux faits du dossier.</p>
+  <table>
+    <thead><tr><th style="width:17%">Situation</th><th style="width:43%">À privilégier</th><th style="width:40%">À éviter</th></tr></thead>
+    <tbody>
+      <tr><td>Paiement : le client dit ne pas avoir été débité, ou débité deux fois</td><td>« Notre historique indique un paiement réussi de [montant] le [date] par [moyen]. Un débit peut apparaître sur un relevé avec quelques jours de décalage. » ou « Nous vérifions l'historique des paiements de votre commande et revenons vers vous. » (<strong>PAI-4</strong>, <strong>PAI-5</strong>)</td><td>Demander de payer une seconde fois ; affirmer « vous avez été débité deux fois » avant d'avoir vérifié ; annoncer un remboursement avant vérification.</td></tr>
+      <tr><td>Retard de livraison</td><td>« Votre colis est expédié par [transporteur] ; voici son dernier statut de suivi : [statut]. La date de livraison prévue est indicative. » Au-delà du seuil de <strong>LIV-4</strong> en vigueur à la date de la commande : « Un conseiller ouvre une enquête auprès du transporteur. »</td><td>Garantir une date de livraison ; accuser le transporteur sans enquête ; annoncer un geste commercial (<strong>LIV-5</strong>) avant qu'un conseiller l'ait accordé.</td></tr>
+      <tr><td>Colis perdu</td><td>« L'enquête auprès du transporteur est en cours ; nous vous écrivons dès sa conclusion. » Une fois le colis déclaré perdu (<strong>LIV-6</strong>) : exposer au client le choix entre le renvoi de sa commande et le remboursement.</td><td>Déclarer le colis perdu avant la conclusion de l'enquête ou la limite de <strong>LIV-6</strong> ; choisir à la place du client.</td></tr>
+      <tr><td>Article abîmé</td><td>« Nous sommes désolés que votre article soit arrivé abîmé. Pouvez-vous nous envoyer une photo ou une vidéo du dommage, et si possible de l'emballage ? » Puis présenter les deux options de <strong>PRO-3</strong> sans en favoriser une.</td><td>Refuser faute de preuve (un conseiller examine alors la demande) ; imposer un retour ; opposer le délai de signalement quand la garantie légale s'applique (<strong>PRO-5</strong>).</td></tr>
+      <tr><td>Refus d'une demande</td><td>Dire la décision, puis la raison, avec la règle en termes simples : « Les produits de soin et les bougies dont l'emballage a été ouvert ne peuvent pas faire l'objet d'une rétractation (<strong>RET-5</strong>). » Rappeler que le client peut contester et demander un conseiller.</td><td>Un refus sans raison ; un ton de reproche ; « c'est la règle » comme seule explication ; laisser croire que la décision est définitive quand elle peut être contestée.</td></tr>
+    </tbody>
+  </table>
+  <p>Exemple de réponse à un retard, sans promesse :</p>
+  <p class="exemple">« Bonjour, merci pour votre message. Votre commande a été expédiée par [transporteur] et son dernier statut de suivi est [statut]. La date de livraison prévue est donnée à titre indicatif. Nous restons à votre disposition, et vous pouvez demander à parler à un conseiller à tout moment. »</p>
+  <p>Exemple de réponse à une demande de remboursement en attente :</p>
+  <p class="exemple">« Bonjour, nous avons vérifié votre dossier. Le remboursement de [montant] a été émis le [date] sur votre moyen de paiement d'origine. Après émission, le délai de réception dépend de la banque : il est indicatif et nous ne pouvons pas en garantir la date. »</p>
+
+  <h2 id="s7">7. Ce qu'on ne promet jamais</h2>
+  <p>La règle est <strong>SER-7</strong>. Ne promettez jamais :</p>
+  <ul>
+    <li>une date précise de crédit bancaire (<strong>REM-5</strong>) ou de livraison (<strong>LIV-2</strong>) ;</li>
+    <li>un remboursement ou un geste commercial avant qu'il soit accordé ;</li>
+    <li>un montant supérieur à ce qui a été payé (<strong>REM-3</strong>) ;</li>
+    <li>un dédommagement qui n'est pas prévu par les conditions générales.</li>
+  </ul>
+  <p>Les tournures qui engagent sans le dire comptent aussi : « ce sera réglé demain », « vous serez remboursé », « vous recevrez un geste ». Préférez des verbes qui décrivent un fait ou une vérification : « nous vérifions », « le remboursement a été émis », « un conseiller examine votre demande ». Quand le client demande une promesse, dites ce que nous pouvons confirmer aujourd'hui et ce qu'un conseiller décidera.</p>
+
+  <h2 id="s8">8. Les données interdites</h2>
+  <p>Nous ne demandons jamais un numéro de carte complet, un cryptogramme, un code reçu par SMS ni un mot de passe, ni par chat, ni par message, ni par téléphone (<strong>PAI-8</strong>). Cette interdiction vaut aussi pour un relevé ou une capture d'écran : le numéro de carte doit y être masqué (<strong>SER-4</strong>).</p>
+  <ul>
+    <li>Si le client envoie spontanément une telle donnée, ne la recopiez pas dans le dossier ni dans la réponse. Dites-lui qu'il ne doit pas l'envoyer, et qu'elle n'est pas nécessaire au traitement.</li>
+    <li>Ne parlez d'une commande qu'avec son client et ne donnez aucune information sur la commande d'une autre personne (<strong>SER-5</strong>).</li>
+    <li>N'inscrivez aucune donnée bancaire dans les notes du dossier.</li>
+  </ul>
+
+  <h2 id="s9">9. Le client en détresse et le passage à un conseiller</h2>
+  <p>Un client en détresse est orienté en priorité vers un conseiller (<strong>SER-9</strong>). Les signes : message très chargé d'émotion, urgence personnelle ou financière exprimée, sentiment d'être mis en cause, colère persistante après plusieurs échanges. Dans ce cas, reconnaissez la situation en une phrase (« Nous comprenons que cette situation soit pénible »), n'argumentez pas sur le fond et proposez de transmettre le dossier à un conseiller. N'ajoutez aucune promesse pour calmer la situation.</p>
+  <p>Le client peut demander à parler à un conseiller à tout moment (<strong>SER-6</strong>). Mettez-le alors en relation sans délai, sans lui demander de justifier sa demande. Les décisions qui engagent l'entreprise sont prises ou vérifiées par un conseiller : remboursement validé selon <strong>REM-7</strong>, geste commercial, refus contesté. Dans le dossier, résumez ce qui a été vérifié et ce qui a été dit au client, pour qu'il n'ait pas à se répéter.</p>
+
+  <div class="historique">
+    <h2 id="s10">10. Historique des versions</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Version</th><th>Modification</th><th>Équipe</th></tr></thead>
+      <tbody>
+        <tr><td>2025-12-08</td><td>0.8</td><td>Première rédaction : ton et langues</td><td>Opérations service client</td></tr>
+        <tr><td>2025-12-15</td><td>0.9</td><td>Ajout des formulations par situation</td><td>Opérations service client</td></tr>
+        <tr><td>2025-12-22</td><td>0.95</td><td>Ajout des données interdites et du passage à un conseiller</td><td>Opérations service client</td></tr>
+        <tr><td>2026-01-01</td><td>1.0</td><td>Publication</td><td>Opérations service client</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

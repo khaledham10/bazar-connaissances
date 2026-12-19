@@ -1,0 +1,19 @@
+motif;retard_jours;montant_commande;geste;plafond_eur;valide_du;valide_au
+retard_livraison;11-15;0-49.99;avoir de 2 % du montant de la commande;2;2026-01-01;2026-10-31
+retard_livraison;11-15;50-149.99;avoir de 3 % du montant de la commande;4;2026-01-01;2026-10-31
+retard_livraison;11-15;150+;avoir de 3 % du montant de la commande;6;2026-01-01;2026-10-31
+retard_livraison;16-30;0-49.99;avoir de 3 % du montant de la commande;3;2026-01-01;2026-10-31
+retard_livraison;16-30;50-149.99;avoir de 4 % du montant de la commande;6;2026-01-01;2026-10-31
+retard_livraison;16-30;150+;avoir de 4 % du montant de la commande;8;2026-01-01;2026-10-31
+retard_livraison;31+;0-49.99;avoir de 4 % du montant de la commande;4;2026-01-01;2026-10-31
+retard_livraison;31+;50-149.99;avoir de 5 % du montant de la commande;8;2026-01-01;2026-10-31
+retard_livraison;31+;150+;avoir de 5 % du montant de la commande;10;2026-01-01;2026-10-31
+retard_livraison;8-14;0-49.99;avoir de 4 % du montant de la commande;4;2026-11-01;
+retard_livraison;8-14;50-149.99;avoir de 5 % du montant de la commande;8;2026-11-01;
+retard_livraison;8-14;150+;avoir de 6 % du montant de la commande;12;2026-11-01;
+retard_livraison;15-30;0-49.99;avoir de 6 % du montant de la commande;6;2026-11-01;
+retard_livraison;15-30;50-149.99;avoir de 7 % du montant de la commande;10;2026-11-01;
+retard_livraison;15-30;150+;avoir de 8 % du montant de la commande;16;2026-11-01;
+retard_livraison;31+;0-49.99;avoir de 8 % du montant de la commande;8;2026-11-01;
+retard_livraison;31+;50-149.99;avoir de 9 % du montant de la commande;14;2026-11-01;
+retard_livraison;31+;150+;avoir de 10 % du montant de la commande;20;2026-11-01;

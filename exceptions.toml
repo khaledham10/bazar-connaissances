@@ -1,0 +1,5 @@
+# Documents à ignorer, car rien dans leur texte ne dit qu'ils sont périmés.
+# Chemins relatifs au corpus.
+perimes = [
+    "public/faq/faq-v1.html", # remplacée par faq-v2.html, mais sans date de fin
+]

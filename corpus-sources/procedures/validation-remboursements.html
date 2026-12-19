@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="utf-8">
+  <title>Validation des remboursements</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 24mm 18mm 22mm 18mm;
+      @top-center { content: "Bazar Atlas · Procédure interne"; font: 9pt sans-serif; color: #555; }
+      @bottom-center { content: "Confidentiel · p. " counter(page) "/" counter(pages); font: 9pt sans-serif; color: #555; }
+    }
+    body { font: 10.5pt/1.45 sans-serif; color: #222; }
+    h1 { font-size: 20pt; margin: 0 0 4pt; }
+    h2 { font-size: 13pt; margin: 14pt 0 4pt; break-after: avoid; }
+    p, li { orphans: 2; widows: 2; }
+    .validity { font-style: italic; color: #444; margin: 0 0 10pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0; }
+    th, td { border: 0.5pt solid #888; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+    thead { display: table-header-group; }
+    th { background: #e8e8e8; }
+    tr { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <h1>Validation des remboursements</h1>
+  <p class="validity">En vigueur à compter du 1er janvier 2026</p>
+
+  <h2>1. Objet</h2>
+  <p>Cette procédure précise qui valide quoi avant qu'un remboursement ou un avoir soit émis. Elle applique la règle <strong>REM-7</strong> et rappelle les règles <strong>REM-2</strong> et <strong>REM-3</strong>, qui valent pour tous les niveaux d'habilitation.</p>
+
+  <h2>2. Les deux règles qui valent toujours</h2>
+  <p><strong>REM-2 : moyen de remboursement.</strong> Le remboursement est fait sur le moyen de paiement utilisé pour la commande : la carte, le compte PayPal ou le compte bancaire d'origine. Aucun autre compte, aucun versement en espèces.</p>
+  <p><strong>REM-3 : montant maximal.</strong> Le total remboursé sur une commande ne dépasse jamais ce que le client a effectivement payé pour elle. Avant toute validation, contrôlez les remboursements déjà émis sur la commande.</p>
+
+  <h2>3. Tableau d'habilitation</h2>
+  <table>
+    <thead>
+      <tr><th>Situation</th><th>Montant du remboursement</th><th>Qui valide</th><th>Précisions</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Écart exact constaté dans l'historique des paiements (paiement en double ou en trop)</td><td>50 € ou moins</td><td>Aucune validation préalable : émission directe</td><td>Le montant doit correspondre exactement à l'écart (<strong>REM-7</strong>).</td></tr>
+      <tr><td>Écart exact constaté dans l'historique des paiements</td><td>Plus de 50 € et jusqu'à 150 €</td><td>Conseiller</td><td>Vérification dans l'historique avant émission.</td></tr>
+      <tr><td>Tout autre motif : colis perdu, livré non reçu, article abîmé, rétractation, annulation</td><td>Jusqu'à 150 €</td><td>Conseiller</td><td>Vérification du motif et des pièces au dossier.</td></tr>
+      <tr><td>Tout motif</td><td>Plus de 150 €</td><td>Conseiller, puis responsable d'équipe</td><td>Le conseiller vérifie et valide (REM-7), puis le responsable donne son accord.</td></tr>
+      <tr><td>Avoir choisi par le client à la place d'un remboursement</td><td>Même montant</td><td>Même niveau que le remboursement correspondant</td><td>Jamais imposé au client (<strong>REM-8</strong>).</td></tr>
+      <tr><td>Geste commercial</td><td>Selon la grille des gestes commerciaux</td><td>Conseiller</td><td>Jamais un droit ; seul un conseiller peut l'accorder (<strong>REM-9</strong>).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Ce que le valideur vérifie</h2>
+  <ol>
+    <li>Le motif correspond à un cas de <strong>REM-1</strong>. En dehors de ces cas, il n'y a pas de remboursement.</li>
+    <li>Le montant demandé ne dépasse pas ce qui a été payé, déduction faite des remboursements déjà émis (<strong>REM-3</strong>).</li>
+    <li>Le moyen de remboursement est le moyen de paiement d'origine (<strong>REM-2</strong>).</li>
+    <li>Les pièces exigées pour le motif sont au dossier : historique des paiements, preuve de dommage, conclusion d'enquête transporteur.</li>
+    <li>La décision n'a pas déjà été prise et émise sous une autre forme sur la même commande.</li>
+  </ol>
+
+  <h2>5. Délais</h2>
+  <p>Le délai d'émission d'un remboursement accordé est fixé par <strong>REM-4</strong> ; il change selon la date de la commande. Appliquez la version en vigueur à la date de la commande. Le délai de réception sur le compte du client dépend de la banque (<strong>REM-5</strong>) et n'est jamais promis comme une date précise.</p>
+
+  <h2>6. Refus et escalade</h2>
+  <p>Un conseiller qui refuse un remboursement en explique la raison au client. Si le client conteste, un autre conseiller ou le responsable d'équipe revoit le dossier. En cas de doute sur le montant ou le motif, le dossier monte d'un niveau plutôt que d'être émis.</p>
+
+  <h2>7. Ce qu'on note au dossier</h2>
+  <p>Notez le montant, le motif, le niveau de validation, la date de la décision et le moyen de remboursement. Pour une émission directe, notez l'écart relevé dans l'historique qui la justifie. Les actions possibles dans le back-office sont « rembourser », « renvoyer », « avoir » et « annuler ».</p>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="utf-8">
+  <title>Enquête auprès du transporteur</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 24mm 18mm 22mm 18mm;
+      @top-center { content: "Bazar Atlas · Procédure interne"; font: 9pt sans-serif; color: #555; }
+      @bottom-center { content: "Confidentiel · p. " counter(page) "/" counter(pages); font: 9pt sans-serif; color: #555; }
+    }
+    body { font: 10.5pt/1.45 sans-serif; color: #222; }
+    h1 { font-size: 20pt; margin: 0 0 4pt; }
+    h2 { font-size: 13pt; margin: 14pt 0 4pt; break-after: avoid; }
+    p, li { orphans: 2; widows: 2; }
+    .validity { font-style: italic; color: #444; margin: 0 0 10pt; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0; }
+    th, td { border: 0.5pt solid #888; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+    thead { display: table-header-group; }
+    th { background: #e8e8e8; }
+    tr { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <h1>Enquête auprès du transporteur</h1>
+  <p class="validity">En vigueur à compter du 1er janvier 2026</p>
+
+  <h2>1. Objet</h2>
+  <p>Cette procédure décrit comment ouvrir et suivre une enquête auprès d'un transporteur quand un colis est en retard, perdu, ou indiqué comme livré alors que le client ne l'a pas reçu. Elle complète les règles de livraison des conditions générales : <strong>LIV-4</strong> pour le retard, <strong>LIV-6</strong> pour le colis perdu et <strong>LIV-7</strong> pour le colis livré mais non reçu.</p>
+
+  <h2>2. Quand ouvrir une enquête</h2>
+  <p>Le seuil de retard à partir duquel un conseiller ouvre une enquête est fixé par <strong>LIV-4</strong>. Il change selon la date de la commande : appliquez la version de LIV-4 en vigueur à la date de la commande, jamais une valeur retenue de mémoire. Avant ce seuil, on donne au client le statut et le suivi du colis. Le geste commercial éventuel relève de <strong>LIV-5</strong> et de la grille des gestes commerciaux ; seul un conseiller peut l'accorder.</p>
+
+  <h2>3. Avant d'écrire au transporteur</h2>
+  <ol>
+    <li>Relevez le numéro de commande, le numéro de suivi, le transporteur, la date d'expédition et la date de livraison prévue.</li>
+    <li>Consultez le dernier événement de suivi et notez sa date, son lieu et son libellé.</li>
+    <li>Pour un colis indiqué livré, demandez au client de vérifier auprès de ses voisins, de sa boîte aux lettres, de son gardien ou du point relais, puis de confirmer la non-réception par écrit (<strong>LIV-7</strong>).</li>
+    <li>Vérifiez que l'adresse de livraison est celle de la commande (<strong>LIV-8</strong>).</li>
+  </ol>
+
+  <h2>4. Tableau des pièces et des délais par transporteur</h2>
+  <p>Le tableau indique, pour chaque transporteur et chaque situation, les pièces à fournir, le délai de réponse attendu du transporteur et la preuve de remise attendue. Un délai de réponse ne dépasse jamais la limite de <strong>LIV-6</strong> : au plus 15 jours après l'ouverture de l'enquête.</p>
+  <table>
+    <thead>
+      <tr><th>Transporteur</th><th>Situation</th><th>Pièces à fournir</th><th>Délai de réponse du transporteur</th><th>Preuve de remise attendue</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Colissimo</td><td>Retard</td><td>Numéro de suivi, numéro de commande, date de livraison prévue, capture du dernier événement de suivi.</td><td>3 jours ouvrés</td><td>Dernier scan de suivi daté et lieu du colis.</td></tr>
+      <tr><td>Colissimo</td><td>Perdu</td><td>Numéro de suivi, numéro de commande, adresse de livraison, date d'expédition, description du contenu.</td><td>12 jours</td><td>Conclusion écrite de l'enquête déclarant le colis perdu.</td></tr>
+      <tr><td>Colissimo</td><td>Livré non reçu</td><td>Numéro de suivi, confirmation écrite de non-réception du client, résultat des vérifications faites auprès des voisins et du gardien.</td><td>6 jours</td><td>Signature ou photo au point de dépôt, avec la date et l'heure de remise.</td></tr>
+      <tr><td>Chronopost</td><td>Retard</td><td>Numéro de suivi, numéro de commande, date de livraison prévue, créneau de livraison annoncé.</td><td>3 jours ouvrés</td><td>Dernier événement de suivi et motif de l'incident indiqué par le transporteur.</td></tr>
+      <tr><td>Chronopost</td><td>Perdu</td><td>Numéro de suivi, numéro de commande, adresse de livraison, date d'expédition, description du contenu.</td><td>9 jours</td><td>Conclusion écrite de l'enquête déclarant le colis perdu.</td></tr>
+      <tr><td>Chronopost</td><td>Livré non reçu</td><td>Numéro de suivi, confirmation écrite de non-réception du client, résultat des vérifications faites auprès des voisins et du gardien.</td><td>4 jours</td><td>Signature électronique du réceptionnaire, avec la date et l'heure de remise.</td></tr>
+      <tr><td>Mondial Relay</td><td>Retard</td><td>Numéro de suivi, numéro de commande, point relais choisi, date de livraison prévue.</td><td>6 jours</td><td>Dernier scan de suivi et état d'arrivée du colis au point relais.</td></tr>
+      <tr><td>Mondial Relay</td><td>Perdu</td><td>Numéro de suivi, numéro de commande, point relais choisi, date d'expédition, description du contenu.</td><td>15 jours</td><td>Conclusion écrite de l'enquête, ou absence de nouvelles à la fin du délai (LIV-6).</td></tr>
+      <tr><td>Mondial Relay</td><td>Livré non reçu</td><td>Numéro de suivi, confirmation écrite de non-réception du client, vérification faite auprès du point relais.</td><td>8 jours</td><td>Code de retrait validé ou pièce présentée lors du retrait, avec la date de remise.</td></tr>
+      <tr><td>DPD</td><td>Retard</td><td>Numéro de suivi, numéro de commande, date de livraison prévue, adresse de livraison.</td><td>4 jours</td><td>Dernier événement de suivi et tournée de livraison concernée.</td></tr>
+      <tr><td>DPD</td><td>Perdu</td><td>Numéro de suivi, numéro de commande, adresse de livraison, date d'expédition, description du contenu.</td><td>11 jours</td><td>Conclusion écrite de l'enquête déclarant le colis perdu.</td></tr>
+      <tr><td>DPD</td><td>Livré non reçu</td><td>Numéro de suivi, confirmation écrite de non-réception du client, résultat des vérifications faites auprès des voisins et du gardien.</td><td>6 jours</td><td>Photo de dépôt ou signature, avec la date, l'heure et le lieu de remise.</td></tr>
+      <tr><td>GLS</td><td>Retard</td><td>Numéro de suivi, numéro de commande, date de livraison prévue, adresse de livraison.</td><td>6 jours</td><td>Dernier événement de suivi et motif du retard indiqué par le transporteur.</td></tr>
+      <tr><td>GLS</td><td>Perdu</td><td>Numéro de suivi, numéro de commande, adresse de livraison, date d'expédition, description du contenu.</td><td>13 jours</td><td>Conclusion écrite de l'enquête déclarant le colis perdu.</td></tr>
+      <tr><td>GLS</td><td>Livré non reçu</td><td>Numéro de suivi, confirmation écrite de non-réception du client, résultat des vérifications faites auprès des voisins et du gardien.</td><td>9 jours</td><td>Photo au point de dépôt ou signature, avec la date et l'heure de remise.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Après la réponse du transporteur</h2>
+  <p><strong>Retard.</strong> Transmettez au client le nouvel état du colis. Si le colis reste bloqué, poursuivez l'enquête jusqu'à la conclusion ou jusqu'à la limite de <strong>LIV-6</strong>.</p>
+  <p><strong>Colis perdu.</strong> Le colis est déclaré perdu quand l'enquête le conclut, ou à la limite de <strong>LIV-6</strong> sans nouvelles. Le client choisit alors entre le renvoi gratuit et le remboursement intégral. Les actions possibles dans le back-office sont « renvoyer » et « rembourser ».</p>
+  <p><strong>Livré non reçu.</strong> Si le transporteur confirme que le colis n'a pas été remis, renvoyez la commande ou remboursez-la. S'il fournit une preuve de remise valable, transmettez-la au client sans rembourser (<strong>LIV-7</strong>). Le client peut contester ce refus : la contestation est vérifiée par un conseiller.</p>
+
+  <h2>6. Ce qu'on note au dossier</h2>
+  <p>Notez la date d'ouverture de l'enquête, le transporteur, les pièces envoyées, la date de la réponse, la preuve de remise reçue et la décision. Le remboursement suit les règles <strong>REM-2</strong>, <strong>REM-3</strong> et <strong>REM-7</strong>, et son délai d'émission suit <strong>REM-4</strong> dans sa version en vigueur à la date de la commande.</p>
+</body>
+</html>
