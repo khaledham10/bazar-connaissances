@@ -34,9 +34,9 @@ from bazar_connaissances.pipeline.lecture.modeles import (
 from bazar_connaissances.pipeline.lecture.nettoyage import (
     nettoyer_html,
     nettoyer_markdown,
-    replacer_notes,
-    retirer_marqueur,
-    retirer_sections,
+    replacer_notes_de_bas_de_page,
+    retirer_marqueur_de_liste,
+    retirer_sections_inutiles,
 )
 
 # `bytes` rend le contenu tel quel : un CSV n'a pas de bruit, un PDF se nettoie après lecture.
@@ -58,16 +58,20 @@ class LecteurDocling:
         if nettoyer is None:
             raise LectureImpossible("format non pris en charge")
 
-        document = self._convertir(nom.name, nettoyer(fichier.contenu))
-        blocs = tuple(retirer_sections(replacer_notes(_blocs(document.body, document))))
+        document = self._convertir_avec_docling(nom.name, nettoyer(fichier.contenu))
+        blocs = tuple(
+            retirer_sections_inutiles(
+                replacer_notes_de_bas_de_page(_extraire_blocs(document.body, document))
+            )
+        )
 
         if not blocs:
             raise LectureImpossible("document vide")
         if isinstance(blocs[0], Titre):
             return DocumentLu(fichier.chemin, titre=blocs[0].texte, blocs=blocs[1:])
-        return DocumentLu(fichier.chemin, titre=_titre_depuis(nom), blocs=blocs)
+        return DocumentLu(fichier.chemin, titre=_deduire_titre_du_nom(nom), blocs=blocs)
 
-    def _convertir(self, nom: str, contenu: bytes) -> DoclingDocument:
+    def _convertir_avec_docling(self, nom: str, contenu: bytes) -> DoclingDocument:
         flux = DocumentStream(name=nom, stream=BytesIO(contenu))
         try:
             return self._convertisseur.convert(flux).document
@@ -75,35 +79,35 @@ class LecteurDocling:
             raise LectureImpossible("fichier refusé par Docling") from erreur
 
 
-def _titre_depuis(nom: PurePosixPath) -> str:
+def _deduire_titre_du_nom(nom: PurePosixPath) -> str:
     return nom.stem.replace("-", " ").capitalize()
 
 
-def _blocs(noeud: NodeItem, document: DoclingDocument) -> Iterator[Bloc | NoteBasDePage]:
+def _extraire_blocs(noeud: NodeItem, document: DoclingDocument) -> Iterator[Bloc | NoteBasDePage]:
     """Parcourt l'arbre de Docling et rend ses blocs dans l'ordre de lecture."""
     for reference in noeud.children:
         element = reference.resolve(document)
         if element.content_layer is ContentLayer.FURNITURE:
             continue
         if isinstance(element, TitleItem | SectionHeaderItem):
-            yield Titre(element.text, page=_page(element))
+            yield Titre(element.text, page=_trouver_page(element))
         elif isinstance(element, ListItem):
-            yield Texte(retirer_marqueur(element.text), page=_page(element))
+            yield Texte(retirer_marqueur_de_liste(element.text), page=_trouver_page(element))
         elif isinstance(element, TextItem) and element.label is DocItemLabel.FOOTNOTE:
-            yield NoteBasDePage(element.text, page=_page(element))
+            yield NoteBasDePage(element.text, page=_trouver_page(element))
         elif isinstance(element, TextItem):
-            yield Texte(element.text, page=_page(element))
+            yield Texte(element.text, page=_trouver_page(element))
         elif isinstance(element, TableItem):
-            yield from _lignes(element, document)
-        yield from _blocs(element, document)
+            yield from _extraire_lignes(element, document)
+        yield from _extraire_blocs(element, document)
 
 
-def _lignes(tableau: TableItem, document: DoclingDocument) -> Iterator[LigneTableau]:
+def _extraire_lignes(tableau: TableItem, document: DoclingDocument) -> Iterator[LigneTableau]:
     for ligne in tableau.export_to_dataframe(doc=document).to_dict("records"):
         cellules = {str(entete): str(valeur) for entete, valeur in ligne.items()}
-        yield LigneTableau(cellules, page=_page(tableau))
+        yield LigneTableau(cellules, page=_trouver_page(tableau))
 
 
-def _page(element: DocItem) -> int | None:
+def _trouver_page(element: DocItem) -> int | None:
     """Numéro de page, connu seulement pour les PDF."""
     return element.prov[0].page_no if element.prov else None

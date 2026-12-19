@@ -8,7 +8,7 @@ def test_source_dossier_rend_les_fichiers_tries_sans_les_fichiers_caches(tmp_pat
     (tmp_path / "grille.csv").write_bytes(b"grille")
     (tmp_path / ".DS_Store").write_bytes(b"")
 
-    assert list(SourceDossier(tmp_path).fichiers()) == [
+    assert list(SourceDossier(tmp_path).lire_fichiers()) == [
         FichierSource("grille.csv", b"grille"),
         FichierSource("public/faq.html", b"faq"),
     ]
@@ -41,7 +41,7 @@ def test_source_bucket_rend_les_fichiers_sans_les_dossiers_ni_les_fichiers_cache
         FauxBlob("public/faq.html", b"faq"),
     )
 
-    assert list(SourceBucket(bucket).fichiers()) == [
+    assert list(SourceBucket(bucket).lire_fichiers()) == [
         FichierSource("grille.csv", b"grille"),
         FichierSource("public/faq.html", b"faq"),
     ]

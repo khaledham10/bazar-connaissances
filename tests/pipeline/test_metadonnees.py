@@ -8,10 +8,10 @@ from bazar_connaissances.pipeline.metadonnees import (
     MetadonneesIncompletes,
     Origine,
     Periode,
-    decrire,
-    origine,
-    periode,
-    periode_de_ligne,
+    deduire_metadonnees,
+    deduire_origine,
+    lire_periode_de_ligne,
+    trouver_periode,
 )
 
 
@@ -24,16 +24,16 @@ from bazar_connaissances.pipeline.metadonnees import (
         ("public/faq/faq-v1.html", Origine("publique", 3)),
     ],
 )
-def test_origine_se_deduit_du_dossier(chemin, attendue):
-    assert origine(chemin) == attendue
+def test_deduire_origine_depuis_le_dossier(chemin, attendue):
+    assert deduire_origine(chemin) == attendue
 
 
 @pytest.mark.parametrize(
     "chemin", ["interne/notes/idee.md", "public/cgv/brouillons/x.html", "x.md"]
 )
-def test_origine_refuse_un_dossier_inconnu(chemin):
+def test_deduire_origine_refuse_un_dossier_inconnu(chemin):
     with pytest.raises(MetadonneesIncompletes, match="dossier inconnu"):
-        origine(chemin)
+        deduire_origine(chemin)
 
 
 def document(*textes):
@@ -51,8 +51,8 @@ def document(*textes):
         ("En vigueur à compter du 15 août 2026.", Periode(date(2026, 8, 15))),
     ],
 )
-def test_periode_lit_la_phrase_en_vigueur(phrase, attendue):
-    assert periode(document("Bonjour.", phrase)) == attendue
+def test_trouver_periode_lit_la_phrase_en_vigueur(phrase, attendue):
+    assert trouver_periode(document("Bonjour.", phrase)) == attendue
 
 
 @pytest.mark.parametrize(
@@ -67,8 +67,8 @@ def test_periode_lit_la_phrase_en_vigueur(phrase, attendue):
         "Prend effet le 1er novembre 2026",
     ],
 )
-def test_periode_accepte_d_autres_formulations(phrase):
-    assert periode(document(phrase)) == Periode(date(2026, 11, 1))
+def test_trouver_periode_accepte_d_autres_formulations(phrase):
+    assert trouver_periode(document(phrase)) == Periode(date(2026, 11, 1))
 
 
 @pytest.mark.parametrize(
@@ -79,20 +79,20 @@ def test_periode_accepte_d_autres_formulations(phrase):
         "En vigueur à compter du 1er janvier 2026, jusqu'au 31 octobre 2026",
     ],
 )
-def test_periode_accepte_d_autres_formulations_avec_une_fin(phrase):
-    assert periode(document(phrase)) == Periode(date(2026, 1, 1), date(2026, 10, 31))
+def test_trouver_periode_accepte_d_autres_formulations_avec_une_fin(phrase):
+    assert trouver_periode(document(phrase)) == Periode(date(2026, 1, 1), date(2026, 10, 31))
 
 
-def test_periode_ignore_une_phrase_du_texte_qui_y_ressemble():
+def test_trouver_periode_ignore_une_phrase_du_texte_qui_y_ressemble():
     textes = ["Applicable le 2 mars 2026", "Valable uniquement pour un article non ouvert."]
 
-    assert periode(document(*textes)) == Periode(date(2026, 3, 2))
+    assert trouver_periode(document(*textes)) == Periode(date(2026, 3, 2))
 
 
-def test_periode_accepte_une_phrase_repetee():
+def test_trouver_periode_accepte_une_phrase_repetee():
     phrase = "En vigueur à compter du 1er janvier 2026"
 
-    assert periode(document(phrase, "Sommaire", phrase)) == Periode(date(2026, 1, 1))
+    assert trouver_periode(document(phrase, "Sommaire", phrase)) == Periode(date(2026, 1, 1))
 
 
 @pytest.mark.parametrize(
@@ -114,9 +114,9 @@ def test_periode_accepte_une_phrase_repetee():
         ),
     ],
 )
-def test_periode_refuse_une_date_manquante_ou_douteuse(textes, raison):
+def test_trouver_periode_refuse_une_date_manquante_ou_douteuse(textes, raison):
     with pytest.raises(MetadonneesIncompletes, match=raison):
-        periode(document(*textes))
+        trouver_periode(document(*textes))
 
 
 @pytest.mark.parametrize(
@@ -126,10 +126,10 @@ def test_periode_refuse_une_date_manquante_ou_douteuse(textes, raison):
         ("2026-11-01", "", Periode(date(2026, 11, 1))),
     ],
 )
-def test_periode_de_ligne_lit_les_deux_colonnes(debut, fin, attendue):
+def test_lire_periode_de_ligne_lit_les_deux_colonnes(debut, fin, attendue):
     ligne = LigneTableau({"motif": "retard", "valide_du": debut, "valide_au": fin})
 
-    assert periode_de_ligne(ligne) == attendue
+    assert lire_periode_de_ligne(ligne) == attendue
 
 
 @pytest.mark.parametrize(
@@ -146,19 +146,19 @@ def test_periode_de_ligne_lit_les_deux_colonnes(debut, fin, attendue):
         ),
     ],
 )
-def test_periode_de_ligne_refuse_une_date_manquante_ou_fausse(cellules, raison):
+def test_lire_periode_de_ligne_refuse_une_date_manquante_ou_fausse(cellules, raison):
     with pytest.raises(MetadonneesIncompletes, match=raison):
-        periode_de_ligne(LigneTableau(cellules))
+        lire_periode_de_ligne(LigneTableau(cellules))
 
 
-def test_decrire_reunit_l_origine_et_la_periode():
+def test_deduire_metadonnees_reunit_l_origine_et_la_periode():
     cgv = DocumentLu(
         "public/cgv/retours-v2.html",
         titre="Retours",
         blocs=(Texte("En vigueur à compter du 1er novembre 2026"),),
     )
 
-    assert decrire(cgv) == Metadonnees("publique", 1, Periode(date(2026, 11, 1)))
+    assert deduire_metadonnees(cgv) == Metadonnees("publique", 1, Periode(date(2026, 11, 1)))
 
 
 def grille(*debuts):
@@ -166,27 +166,29 @@ def grille(*debuts):
     return DocumentLu("interne/grilles/gestes.csv", titre="Gestes", blocs=lignes)
 
 
-def test_decrire_une_grille_laisse_la_periode_aux_lignes():
-    assert decrire(grille("2026-01-01", "2026-11-01")) == Metadonnees("interne", 2, periode=None)
+def test_deduire_metadonnees_d_une_grille_laisse_la_periode_aux_lignes():
+    assert deduire_metadonnees(grille("2026-01-01", "2026-11-01")) == Metadonnees(
+        "interne", 2, periode=None
+    )
 
 
-def test_decrire_refuse_une_grille_dont_une_seule_ligne_est_mal_datee():
+def test_deduire_metadonnees_refuse_une_grille_dont_une_seule_ligne_est_mal_datee():
     with pytest.raises(MetadonneesIncompletes):
-        decrire(grille("2026-01-01", ""))
+        deduire_metadonnees(grille("2026-01-01", ""))
 
 
-def test_decrire_refuse_une_grille_qui_contient_du_texte_sans_date():
+def test_deduire_metadonnees_refuse_une_grille_qui_contient_du_texte_sans_date():
     note = DocumentLu("interne/grilles/note.md", titre="Note", blocs=(Texte("Avoir de 5 €."),))
 
     with pytest.raises(MetadonneesIncompletes, match="hors tableau"):
-        decrire(note)
+        deduire_metadonnees(note)
 
 
-def test_decrire_date_un_pdf_a_tableaux_par_sa_phrase():
+def test_deduire_metadonnees_date_un_pdf_a_tableaux_par_sa_phrase():
     procedure = DocumentLu(
         "interne/procedures/suivi.pdf",
         titre="Suivi",
         blocs=(Texte("En vigueur à compter du 1er janvier 2026"), LigneTableau({"Cas": "Émis"})),
     )
 
-    assert decrire(procedure) == Metadonnees("interne", 2, Periode(date(2026, 1, 1)))
+    assert deduire_metadonnees(procedure) == Metadonnees("interne", 2, Periode(date(2026, 1, 1)))

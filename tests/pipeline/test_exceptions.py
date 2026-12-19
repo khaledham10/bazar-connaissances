@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from bazar_connaissances.pipeline.exceptions import lire_perimes
+from bazar_connaissances.pipeline.exceptions import lire_documents_perimes
 
 RACINE = Path(__file__).parents[2]
 
@@ -19,10 +19,10 @@ def fichier(tmp_path):
         ("perimes = []", set()),
     ],
 )
-def test_lire_perimes(fichier, contenu, attendus):
+def test_lire_documents_perimes(fichier, contenu, attendus):
     fichier.write_text(contenu, encoding="utf-8")
 
-    assert lire_perimes(fichier) == attendus
+    assert lire_documents_perimes(fichier) == attendus
 
 
 @pytest.mark.parametrize(
@@ -35,13 +35,13 @@ def test_lire_perimes(fichier, contenu, attendus):
         pytest.param('perimes = ["faq/v1.html"', id="TOML invalide"),
     ],
 )
-def test_lire_perimes_refuse_un_fichier_mal_ecrit(fichier, contenu):
+def test_lire_documents_perimes_refuse_un_fichier_mal_ecrit(fichier, contenu):
     fichier.write_text(contenu, encoding="utf-8")
 
     with pytest.raises(ValueError):
-        lire_perimes(fichier)
+        lire_documents_perimes(fichier)
 
 
 def test_les_documents_perimes_du_projet_existent():
-    for chemin in lire_perimes(RACINE / "exceptions.toml"):
+    for chemin in lire_documents_perimes(RACINE / "exceptions.toml"):
         assert (RACINE / "corpus" / chemin).is_file()

@@ -12,7 +12,7 @@ from bazar_connaissances.pipeline.lecture.modeles import FichierSource
 class SourceCorpus(Protocol):
     """Endroit où se trouvent les fichiers du corpus."""
 
-    def fichiers(self) -> Iterator[FichierSource]: ...
+    def lire_fichiers(self) -> Iterator[FichierSource]: ...
 
 
 class SourceDossier:
@@ -21,7 +21,7 @@ class SourceDossier:
     def __init__(self, racine: Path) -> None:
         self._racine = racine
 
-    def fichiers(self) -> Iterator[FichierSource]:
+    def lire_fichiers(self) -> Iterator[FichierSource]:
         for chemin in sorted(self._racine.rglob("*")):
             if chemin.is_file() and not chemin.name.startswith("."):
                 yield FichierSource(
@@ -36,7 +36,7 @@ class SourceBucket:
     def __init__(self, bucket: storage.Bucket) -> None:
         self._bucket = bucket
 
-    def fichiers(self) -> Iterator[FichierSource]:
+    def lire_fichiers(self) -> Iterator[FichierSource]:
         for blob in self._bucket.list_blobs():
             est_un_dossier = blob.name.endswith("/")
             if not est_un_dossier and not PurePosixPath(blob.name).name.startswith("."):

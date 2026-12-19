@@ -45,7 +45,7 @@ def nettoyer_markdown(contenu: bytes) -> bytes:
     return "".join([entete, *sections]).replace("`", "").replace("**", "").encode()
 
 
-def retirer_sections(blocs: Iterable[Bloc]) -> Iterator[Bloc]:
+def retirer_sections_inutiles(blocs: Iterable[Bloc]) -> Iterator[Bloc]:
     """Saute les sections qui parlent du document, pas de la politique."""
     garder = True
     for bloc in blocs:
@@ -56,23 +56,23 @@ def retirer_sections(blocs: Iterable[Bloc]) -> Iterator[Bloc]:
             yield bloc
 
 
-def retirer_marqueur(element_de_liste: str) -> str:
+def retirer_marqueur_de_liste(element_de_liste: str) -> str:
     """Retire la puce ou le numéro que Docling place à la fin : « …tailles. 2. »."""
     return re.sub(r"(?<=[.;:!?])\s+(\d+\.|·)$", "", element_de_liste)
 
 
-def replacer_notes(blocs: Iterable[Bloc | NoteBasDePage]) -> list[Bloc]:
+def replacer_notes_de_bas_de_page(blocs: Iterable[Bloc | NoteBasDePage]) -> list[Bloc]:
     """Met chaque note après le texte qui l'appelle. Dans le doute, elle reste à sa place."""
     ranges: list[Bloc] = []
     for bloc in blocs:
         if isinstance(bloc, NoteBasDePage):
-            ranges.insert(_place_de_la_note(bloc, ranges), Texte(bloc.texte, bloc.page))
+            ranges.insert(_trouver_place_de_la_note(bloc, ranges), Texte(bloc.texte, bloc.page))
         else:
             ranges.append(bloc)
     return ranges
 
 
-def _place_de_la_note(note: NoteBasDePage, blocs: list[Bloc]) -> int:
+def _trouver_place_de_la_note(note: NoteBasDePage, blocs: list[Bloc]) -> int:
     en_bas = len(blocs)
     numero = re.match(r"\d+", note.texte)
     if numero is None:

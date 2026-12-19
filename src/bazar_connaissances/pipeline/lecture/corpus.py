@@ -13,7 +13,7 @@ from bazar_connaissances.pipeline.lecture.source import SourceCorpus
 def lire_corpus(source: SourceCorpus, lecteur: LecteurDocling) -> CorpusLu:
     documents: list[DocumentLu] = []
     rejets: list[Rejet] = []
-    for fichier in source.fichiers():
+    for fichier in source.lire_fichiers():
         try:
             documents.append(lecteur.lire(fichier))
         except LectureImpossible as erreur:

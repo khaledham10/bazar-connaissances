@@ -65,7 +65,7 @@ def test_lire_un_pdf_garde_les_pages_et_ignore_le_decor(lecteur, monkeypatch):
     pdf.add_text(DocItemLabel.TEXT, "Emballage ouvert ou non 1 .", prov=page_2)
     pdf.add_list_item("Comptez les articles. 2.", prov=page_2, parent=pdf.add_list_group())
     pdf.add_text(DocItemLabel.FOOTNOTE, "1. Sauf article abîmé.", prov=page_2)
-    monkeypatch.setattr(lecteur, "_convertir", lambda nom, contenu: pdf)
+    monkeypatch.setattr(lecteur, "_convertir_avec_docling", lambda nom, contenu: pdf)
 
     assert lecteur.lire(FichierSource("retours.pdf", b"")) == DocumentLu(
         chemin="retours.pdf",

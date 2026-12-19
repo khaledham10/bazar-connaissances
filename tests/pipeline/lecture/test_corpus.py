@@ -11,7 +11,7 @@ from bazar_connaissances.pipeline.lecture.modeles import (
 
 
 class SourceEnMemoire:
-    def fichiers(self):
+    def lire_fichiers(self):
         yield FichierSource("abime.html", b"")
         yield FichierSource("bon.html", b"")
 

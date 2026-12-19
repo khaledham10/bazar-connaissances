@@ -4,7 +4,7 @@ import tomllib
 from pathlib import Path
 
 
-def lire_perimes(fichier: Path) -> frozenset[str]:
+def lire_documents_perimes(fichier: Path) -> frozenset[str]:
     """Une faute de frappe lève ValueError : sans cela, un document périmé serait indexé."""
     contenu = tomllib.loads(fichier.read_text(encoding="utf-8"))
     if set(contenu) != {"perimes"}:

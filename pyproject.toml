@@ -31,6 +31,8 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
+# Flèche du contexte des morceaux : « Remboursements › REM-4 ».
+allowed-confusables = ["›"]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 
 [tool.pytest.ini_options]
