@@ -14,6 +14,7 @@ pipeline = [
     "beautifulsoup4>=4.12",
     "docling>=2",
     "google-cloud-storage>=3",
+    "google-genai>=1.66",
 ]
 
 [tool.uv]
