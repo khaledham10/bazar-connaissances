@@ -25,3 +25,18 @@ uv run ruff check .      # vérifie le code
 uv run ruff format .     # le met en forme
 uv run pytest            # lance les tests
 ```
+
+## Lancer l'ingestion en local
+
+Lit le dossier `corpus/`, calcule les vecteurs avec Gemini (Vertex AI) et range l'index dans le
+dossier `index/`, ignoré par Git. Ni compte Qdrant ni Docker.
+
+Prérequis : un projet GCP avec l'API Vertex AI activée, et un compte Google qui y a accès.
+
+```bash
+gcloud auth application-default login    # une seule fois
+export PROJET_GCP=<id-du-projet>
+uv run python -m bazar_connaissances.pipeline.lancement_local
+```
+
+Pour relancer, supprimer d'abord l'index précédent : `rm -r index`.

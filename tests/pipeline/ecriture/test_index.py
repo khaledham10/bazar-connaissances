@@ -29,6 +29,16 @@ def test_les_points_ecrits_se_retrouvent_du_plus_proche_au_plus_eloigne(client):
     assert [point.payload["identifiant"] for point in trouves] == ["LIV-1", "REM-4"]
 
 
+def test_seule_la_direction_des_vecteurs_compte_pas_leur_longueur(client):
+    court_et_aligne = PointStruct(id=1, vector={"dense": vecteur(1, 0)})
+    long_et_de_biais = PointStruct(id=2, vector={"dense": vecteur(5, 5)})
+    IndexQdrant(client).creer_version("politique_1", [long_et_de_biais, court_et_aligne])
+
+    trouves = client.query_points("politique_1", query=vecteur(1, 0), using="dense").points
+
+    assert [point.id for point in trouves] == [1, 2]
+
+
 def test_une_version_existante_n_est_jamais_ecrasee(client):
     index = IndexQdrant(client)
     index.creer_version("politique_1", POINTS)
