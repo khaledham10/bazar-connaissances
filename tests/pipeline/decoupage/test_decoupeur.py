@@ -25,14 +25,18 @@ def test_un_titre_ouvre_un_morceau_et_le_suivant_le_ferme():
     )
 
     assert morceaux == (
-        Morceau("Remboursements › REM-4", "Sous 2 jours ouvrés."),
-        Morceau("Remboursements › REM-5", "Selon la banque :\nPayPal : 1 à 3 jours."),
+        Morceau("REM-4@cgv-remboursements-v2", "Remboursements › REM-4", "Sous 2 jours ouvrés."),
+        Morceau(
+            "REM-5@cgv-remboursements-v2",
+            "Remboursements › REM-5",
+            "Selon la banque :\nPayPal : 1 à 3 jours.",
+        ),
     )
 
 
 def test_le_texte_avant_le_premier_titre_a_le_document_pour_contexte():
     assert decouper_en_morceaux(document(Texte("En vigueur."))) == (
-        Morceau("Remboursements", "En vigueur."),
+        Morceau("remboursements@cgv-remboursements-v2", "Remboursements", "En vigueur."),
     )
 
 
@@ -53,9 +57,21 @@ def test_chaque_ligne_de_tableau_est_un_morceau_avec_ses_entetes():
 
     contexte = "Remboursements › Délais"
     assert morceaux == (
-        Morceau(contexte, "Avant le tableau.\nAprès le tableau.", page=1),
-        Morceau(contexte, "Transporteur : DPD\nDélai : 11 jours", page=2),
-        Morceau(contexte, "Transporteur : GLS\nDélai : 13 jours", page=2),
+        Morceau(
+            "delais@cgv-remboursements-v2", contexte, "Avant le tableau.\nAprès le tableau.", page=1
+        ),
+        Morceau(
+            "delais@cgv-remboursements-v2#2",
+            contexte,
+            "Transporteur : DPD\nDélai : 11 jours",
+            page=2,
+        ),
+        Morceau(
+            "delais@cgv-remboursements-v2#3",
+            contexte,
+            "Transporteur : GLS\nDélai : 13 jours",
+            page=2,
+        ),
     )
 
 
@@ -65,6 +81,6 @@ def test_une_section_trop_longue_donne_plusieurs_morceaux_de_meme_contexte():
     )
 
     assert morceaux == (
-        Morceau("Remboursements › Enquête", "a" * 1000),
-        Morceau("Remboursements › Enquête", "b" * 1000),
+        Morceau("enquete@cgv-remboursements-v2", "Remboursements › Enquête", "a" * 1000),
+        Morceau("enquete@cgv-remboursements-v2#2", "Remboursements › Enquête", "b" * 1000),
     )

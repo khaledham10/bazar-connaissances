@@ -62,15 +62,7 @@ class DocumentLu:
 
 @dataclass(frozen=True)
 class Rejet:
-    """Fichier qui n'a pas pu être lu, et pourquoi."""
+    """Fichier écarté à cause d'une erreur, et pourquoi."""
 
     chemin: str
     raison: str
-
-
-@dataclass(frozen=True)
-class CorpusLu:
-    """Résultat de la lecture de tout le corpus."""
-
-    documents: tuple[DocumentLu, ...]
-    rejets: tuple[Rejet, ...]
