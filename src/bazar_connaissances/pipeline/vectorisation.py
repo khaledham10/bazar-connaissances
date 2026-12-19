@@ -1,10 +1,14 @@
 """Transforme un texte en vecteur : des nombres qui représentent son sens."""
 
+from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
+
 from google import genai
 from google.genai import types
 
 MODELE = "gemini-embedding-001"
 DIMENSIONS = 768
+APPELS_SIMULTANES = 10
 
 
 class VectoriseurGemini:
@@ -12,6 +16,11 @@ class VectoriseurGemini:
 
     def __init__(self, client: genai.Client) -> None:
         self._client = client
+
+    def vectoriser_documents(self, textes: Sequence[str]) -> list[tuple[float, ...]]:
+        """Un appel par texte, limite du modèle. Les vecteurs suivent l'ordre des textes."""
+        with ThreadPoolExecutor(APPELS_SIMULTANES) as executeur:
+            return list(executeur.map(self.vectoriser_document, textes))
 
     def vectoriser_document(self, texte: str) -> tuple[float, ...]:
         """Un texte trop long lève une erreur : par défaut, sa fin serait coupée sans prévenir."""
