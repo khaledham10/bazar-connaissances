@@ -22,9 +22,15 @@ pipeline = [
     "torchvision>=0.17",
     "uvicorn>=0.30",
 ]
+serveur = [
+    "fastmcp>=4",
+    "google-genai>=1.66",
+    "qdrant-client>=1.12",
+    "uvicorn>=0.30",
+]
 
 [tool.uv]
-default-groups = ["dev", "pipeline"]
+default-groups = ["dev", "pipeline", "serveur"]
 
 # Par défaut, PyTorch pour Linux embarque les pilotes de cartes graphiques, inutiles ici.
 [[tool.uv.index]]

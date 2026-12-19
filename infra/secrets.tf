@@ -11,7 +11,7 @@ resource "google_secret_manager_secret" "qdrant" {
   }
 }
 
-# Parmi les comptes de ce projet Terraform, seule l'ingestion peut lire cette clé.
+# L'ingestion lit cette clé pour écrire l'index ; le serveur aussi, pour chercher (serveur.tf).
 resource "google_secret_manager_secret_iam_member" "ingestion_lit_qdrant" {
   secret_id = google_secret_manager_secret.qdrant.id
   role      = "roles/secretmanager.secretAccessor"

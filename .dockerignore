@@ -1,4 +1,4 @@
-# Tout est exclu, sauf ce que le Dockerfile copie.
+# Tout est exclu, sauf ce que les Dockerfile copient.
 *
 !pyproject.toml
 !uv.lock

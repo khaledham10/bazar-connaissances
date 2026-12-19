@@ -1,11 +1,10 @@
-# À chaque push sur main : style et tests, puis image étiquetée par commit, déployée sur Cloud Run.
-# Une étape en échec arrête tout : la version en service ne change pas.
+# À chaque push sur main : style et tests, puis images étiquetées par commit, déployées sur Cloud Run.
+# Des tests en échec arrêtent tout : les versions en service ne changent pas.
 # Déployer ne lance pas d'ingestion. Déclencheur et droits : infra/cloudbuild.tf.
 
 substitutions:
   _REGION: europe-west1
-  _SERVICE: connaissances-ingestion
-  _IMAGE: europe-west1-docker.pkg.dev/${PROJECT_ID}/bazar-connaissances/ingestion
+  _IMAGES: europe-west1-docker.pkg.dev/${PROJECT_ID}/bazar-connaissances
 
 steps:
   - id: qualite
@@ -19,23 +18,50 @@ steps:
         uv run ruff format --check . &&
         uv run pytest
 
-  - id: image
+  # Les deux services se construisent et se déploient en parallèle.
+  - id: image-ingestion
+    waitFor: [qualite]
     name: gcr.io/cloud-builders/docker
     env: [DOCKER_BUILDKIT=1]
-    args: [build, "--file=docker/ingestion.Dockerfile", "--tag=${_IMAGE}:${SHORT_SHA}", .]
+    args: [build, "--file=docker/ingestion.Dockerfile", "--tag=${_IMAGES}/ingestion:${SHORT_SHA}", .]
 
-  - id: publication
+  - id: publication-ingestion
+    waitFor: [image-ingestion]
     name: gcr.io/cloud-builders/docker
-    args: [push, "${_IMAGE}:${SHORT_SHA}"]
+    args: [push, "${_IMAGES}/ingestion:${SHORT_SHA}"]
 
-  - id: deploiement
+  - id: deploiement-ingestion
+    waitFor: [publication-ingestion]
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
     entrypoint: gcloud
     args:
       - run
       - deploy
-      - ${_SERVICE}
-      - --image=${_IMAGE}:${SHORT_SHA}
+      - connaissances-ingestion
+      - --image=${_IMAGES}/ingestion:${SHORT_SHA}
+      - --region=${_REGION}
+      - --quiet
+
+  - id: image-serveur
+    waitFor: [qualite]
+    name: gcr.io/cloud-builders/docker
+    env: [DOCKER_BUILDKIT=1]
+    args: [build, "--file=docker/serveur.Dockerfile", "--tag=${_IMAGES}/serveur:${SHORT_SHA}", .]
+
+  - id: publication-serveur
+    waitFor: [image-serveur]
+    name: gcr.io/cloud-builders/docker
+    args: [push, "${_IMAGES}/serveur:${SHORT_SHA}"]
+
+  - id: deploiement-serveur
+    waitFor: [publication-serveur]
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - connaissances-serveur
+      - --image=${_IMAGES}/serveur:${SHORT_SHA}
       - --region=${_REGION}
       - --quiet
 

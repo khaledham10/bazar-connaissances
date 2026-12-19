@@ -1,7 +1,7 @@
 # Chaque push sur main lance cloudbuild.yaml.
 # L'application GitHub « Google Cloud Build » s'autorise une fois sur le dépôt, à la main.
 
-# Identité des builds : journaux, images et déploiement de l'ingestion, rien d'autre.
+# Identité des builds : journaux, images et déploiement des deux services, rien d'autre.
 resource "google_service_account" "build" {
   account_id   = "connaissances-build"
   display_name = "Tests et déploiement de la base de connaissances (Cloud Build)"
@@ -30,6 +30,19 @@ resource "google_cloud_run_v2_service_iam_member" "build_deploie_ingestion" {
 # Le service tourne avec le compte de l'ingestion : il faut le droit de le lui attribuer.
 resource "google_service_account_iam_member" "build_utilise_compte_ingestion" {
   service_account_id = google_service_account.ingestion.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = google_service_account.build.member
+}
+
+resource "google_cloud_run_v2_service_iam_member" "build_deploie_serveur" {
+  name     = google_cloud_run_v2_service.serveur.name
+  location = google_cloud_run_v2_service.serveur.location
+  role     = "roles/run.developer"
+  member   = google_service_account.build.member
+}
+
+resource "google_service_account_iam_member" "build_utilise_compte_serveur" {
+  service_account_id = google_service_account.serveur.name
   role               = "roles/iam.serviceAccountUser"
   member             = google_service_account.build.member
 }
